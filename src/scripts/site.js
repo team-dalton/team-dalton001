@@ -166,7 +166,7 @@ if (dotsSection) {
     seed = 11;
     // The ring: dots evenly round the oval, just outside it. Joined first, in one sweep.
     const ring = [];
-    const ringCount = clamp(Math.round((rx + ry) / 34), 12, 26);
+    const ringCount = clamp(Math.round((rx + ry) / 46), 10, 20);
     for (let i = 0; i < ringCount; i += 1) {
       const angle = Math.PI + (i / ringCount) * Math.PI * 2 + (random() - 0.5) * 0.12;
       const scale = 1.12 + random() * 0.1;
@@ -177,7 +177,7 @@ if (dotsSection) {
 
     // Everything else: one dot per cell of a loose grid, nudged randomly (scattered, never
     // clumped), leaving a gap between the ring and the rest.
-    const target = clamp(Math.round((width * height) / 15000), 34, 96);
+    const target = clamp(Math.round((width * height) / 22500), 22, 64);
     const cols = Math.max(4, Math.round(Math.sqrt((target * width) / height)));
     const rows = Math.max(4, Math.round(target / cols));
     const cellW = width / cols;
@@ -214,7 +214,13 @@ if (dotsSection) {
       remaining.delete(next);
       chain.push(next);
     }
-    chain.forEach((dot, index) => (dot.order = index));
+    // Where the line has to jump a long way to its next dot, it lifts off: only the spark
+    // travels there, so no long stroke slices across the picture.
+    chain.forEach((dot, index) => {
+      dot.order = index;
+      const next = chain[index + 1];
+      dot.jump = Boolean(next) && Math.hypot(next.bx - dot.bx, next.by - dot.by) > reach * 1.6;
+    });
     dots = chain;
 
     // The web: each dot also links to its two nearest neighbours that are not already its
@@ -267,6 +273,7 @@ if (dotsSection) {
     for (let i = 0; i < Math.min(whole, dots.length - 1); i += 1) {
       const a = dots[i];
       const b = dots[i + 1];
+      if (a.jump) continue;
       const freshness = clamp(1 - (head - i) / 12, 0, 1);
       context.strokeStyle = `rgba(${BRAND}, ${0.45 + freshness * 0.5})`;
       context.beginPath();
@@ -280,11 +287,13 @@ if (dotsSection) {
       const b = dots[whole + 1];
       const part = head - whole;
       tip = { x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part };
-      context.strokeStyle = `rgba(${BRAND}, 0.95)`;
-      context.beginPath();
-      context.moveTo(a.x, a.y);
-      context.lineTo(tip.x, tip.y);
-      context.stroke();
+      if (!a.jump) {
+        context.strokeStyle = `rgba(${BRAND}, 0.95)`;
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.lineTo(tip.x, tip.y);
+        context.stroke();
+      }
     }
 
     // Lines from the pointer to the dots around it.
