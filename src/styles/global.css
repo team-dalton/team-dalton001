@@ -508,10 +508,10 @@ footer {
 }
 
 /* "Connecting the dots": the section is taller than the screen and its stage stays pinned while
-   it scrolls past, so scrolling draws the picture. --dots-progress (0 -> 1) is set by site.js. */
+   it scrolls past, so scrolling draws the dots and lines around the motto, which is there from
+   the start. --dots-progress (0 -> 1) is set by site.js. */
 .dots {
   --dots-progress: 1;
-  --dots-motto: clamp(0, calc((var(--dots-progress) - 0.62) / 0.3), 1);
   --dots-link: clamp(0, calc((var(--dots-progress) - 0.9) / 0.1), 1);
   position: relative;
   height: 240vh;
@@ -548,16 +548,16 @@ footer {
   inset: -35% -25%;
   z-index: -1;
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.7) 55%, rgba(0, 0, 0, 0));
-  opacity: var(--dots-motto);
 }
 
+/* Archivo Black, the typeface of the Team Dalton logo. */
 .dots-motto {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(3rem, 11vw, 9rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-family: "Archivo Black", var(--font-sans);
+  font-size: clamp(2.8rem, 10vw, 8.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
   /* Liquid glow: two soft pools of light inside the letters. Their positions (--gx/--gy and
      --hx/--hy) are moved by site.js: one follows the pointer closely, the other trails behind it,
      and both drift on their own when the pointer is still. */
@@ -574,9 +574,7 @@ footer {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   cursor: default;
-  opacity: var(--dots-motto);
-  filter: blur(calc((1 - var(--dots-motto)) * 16px)) drop-shadow(0 0 0.25em rgba(246, 131, 93, 0.45));
-  transform: scale(calc(0.9 + var(--dots-motto) * 0.1));
+  filter: drop-shadow(0 0 0.25em rgba(246, 131, 93, 0.45));
 }
 
 .dots .text-link {

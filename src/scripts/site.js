@@ -104,14 +104,16 @@ const updateScrollHighlights = () => {
 
 /* ---------- Connecting dots (the motto section on the home page) ---------- */
 
-// Scattered dots are joined into one line, dot by dot, as the section scrolls past. Once the
-// line has reached every dot, a web of shorter links fills in and the motto appears in the
-// middle. Dots near the pointer reach out to it.
+// The motto sits in the middle from the start. As the section scrolls past, one line joins the
+// dots around it: first a ring hugging the words, then outward lap by lap, always circling the
+// motto and never crossing it. Once every dot is joined, a web of shorter links fills in.
+// Dots near the pointer reach out to it.
 const dotsSection = document.querySelector('.dots');
 let updateDots = () => {};
 
 if (dotsSection) {
   const canvas = dotsSection.querySelector('.dots-canvas');
+  const copy = dotsSection.querySelector('.dots-copy');
   const context = canvas.getContext('2d');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BRAND = '246, 131, 93';
@@ -139,44 +141,74 @@ if (dotsSection) {
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    // One dot per cell of a loose grid, nudged randomly: scattered, but never clumped.
+    // The clear oval around the motto: no dot sits inside it and no line crosses it.
+    const copyRect = copy.getBoundingClientRect();
+    const cx = copyRect.left - rect.left + copyRect.width / 2;
+    const cy = copyRect.top - rect.top + copyRect.height / 2;
+    const rx = copyRect.width / 2 + 28;
+    const ry = copyRect.height / 2 + 28;
+    // 1 on the edge of the oval, less inside it, more outside.
+    const ovalDistance = (x, y) => Math.hypot((x - cx) / rx, (y - cy) / ry);
+    const angleOf = (dot) => Math.atan2(dot.by - cy, dot.bx - cx);
+    const crossesOval = (a, b) =>
+      [0.25, 0.5, 0.75].some((t) => ovalDistance(a.bx + (b.bx - a.bx) * t, a.by + (b.by - a.by) * t) < 1.02);
+    const makeDot = (bx, by) => ({
+      bx,
+      by,
+      r: 1.4 + random() * 2.2,
+      phase: random() * Math.PI * 2,
+      speed: 0.35 + random() * 0.5,
+      x: 0,
+      y: 0,
+      order: 0,
+    });
+
     seed = 11;
+    // The ring: dots evenly round the oval, just outside it. Joined first, in one sweep.
+    const ring = [];
+    const ringCount = clamp(Math.round((rx + ry) / 34), 12, 26);
+    for (let i = 0; i < ringCount; i += 1) {
+      const angle = Math.PI + (i / ringCount) * Math.PI * 2 + (random() - 0.5) * 0.12;
+      const scale = 1.12 + random() * 0.1;
+      const x = cx + Math.cos(angle) * rx * scale;
+      const y = cy + Math.sin(angle) * ry * scale;
+      if (x > 8 && x < width - 8 && y > 8 && y < height - 8) ring.push(makeDot(x, y));
+    }
+
+    // Everything else: one dot per cell of a loose grid, nudged randomly (scattered, never
+    // clumped), leaving a gap between the ring and the rest.
     const target = clamp(Math.round((width * height) / 15000), 34, 96);
     const cols = Math.max(4, Math.round(Math.sqrt((target * width) / height)));
     const rows = Math.max(4, Math.round(target / cols));
     const cellW = width / cols;
     const cellH = height / rows;
     reach = Math.hypot(cellW, cellH) * 1.25;
-    dots = [];
+    const field = [];
     for (let row = 0; row < rows; row += 1) {
       for (let col = 0; col < cols; col += 1) {
-        dots.push({
-          bx: (col + 0.15 + random() * 0.7) * cellW,
-          by: (row + 0.15 + random() * 0.7) * cellH,
-          r: 1.4 + random() * 2.2,
-          phase: random() * Math.PI * 2,
-          speed: 0.35 + random() * 0.5,
-          x: 0,
-          y: 0,
-          order: 0,
-        });
+        const dot = makeDot((col + 0.15 + random() * 0.7) * cellW, (row + 0.15 + random() * 0.7) * cellH);
+        if (ovalDistance(dot.bx, dot.by) > 1.4) field.push(dot);
       }
     }
 
-    // The single line: start at the far left and always step to the nearest dot not yet joined.
-    const left = dots.reduce((best, dot) => (dot.bx < best.bx ? dot : best), dots[0]);
-    const chain = [left];
-    const remaining = new Set(dots);
-    remaining.delete(left);
+    // The single line: round the ring, then outward, always stepping to a nearby dot that lies
+    // a little further round the motto (clockwise), so it keeps orbiting the words.
+    const chain = [...ring];
+    const remaining = new Set(field);
     while (remaining.size) {
-      const last = chain[chain.length - 1];
+      const last = chain[chain.length - 1] || [...remaining][0];
+      const lastAngle = angleOf(last);
       let next = null;
-      let nextDistance = Infinity;
+      let nextScore = Infinity;
       remaining.forEach((dot) => {
-        const distance = Math.hypot(dot.bx - last.bx, dot.by - last.by);
-        if (distance < nextDistance) {
+        const ahead = (angleOf(dot) - lastAngle + Math.PI * 4) % (Math.PI * 2);
+        const score =
+          Math.hypot(dot.bx - last.bx, dot.by - last.by) +
+          (ahead / (Math.PI * 2)) * reach * 3 +
+          (crossesOval(last, dot) ? 1e6 : 0);
+        if (score < nextScore) {
           next = dot;
-          nextDistance = distance;
+          nextScore = score;
         }
       });
       remaining.delete(next);
@@ -186,13 +218,13 @@ if (dotsSection) {
     dots = chain;
 
     // The web: each dot also links to its two nearest neighbours that are not already its
-    // neighbours on the line.
+    // neighbours on the line (skipping any link that would cut across the motto).
     const seen = new Set();
     links = [];
     dots.forEach((dot, i) => {
       dots
         .map((other, j) => ({ j, distance: Math.hypot(other.bx - dot.bx, other.by - dot.by) }))
-        .filter(({ j, distance }) => Math.abs(j - i) > 1 && distance < reach)
+        .filter(({ j, distance }) => Math.abs(j - i) > 1 && distance < reach && !crossesOval(dot, dots[j]))
         .sort((x, y) => x.distance - y.distance)
         .slice(0, 2)
         .forEach(({ j }) => {
@@ -329,10 +361,13 @@ if (dotsSection) {
     pointer.y = -9999;
   });
 
-  new ResizeObserver(() => {
+  // Rebuilt when the screen size changes, or when the motto changes size (e.g. once its font loads).
+  const rebuild = new ResizeObserver(() => {
     build();
     draw(performance.now());
-  }).observe(canvas);
+  });
+  rebuild.observe(canvas);
+  rebuild.observe(copy);
 
   // Only animate while the section is on screen.
   new IntersectionObserver(([entry]) => {
