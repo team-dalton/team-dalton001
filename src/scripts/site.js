@@ -102,25 +102,248 @@ const updateScrollHighlights = () => {
   });
 };
 
-/* ---------- Tagline (appears gradually while scrolling) ---------- */
+/* ---------- Connecting dots (the motto section on the home page) ---------- */
 
-const tagline = document.querySelector('.tagline');
-let updateTagline = () => {};
+// Scattered dots are joined into one line, dot by dot, as the section scrolls past. Once the
+// line has reached every dot, a web of shorter links fills in and the motto appears in the
+// middle. Dots near the pointer reach out to it.
+const dotsSection = document.querySelector('.dots');
+let updateDots = () => {};
 
-if (tagline && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  updateTagline = () => {
-    const rect = tagline.getBoundingClientRect();
-    const textTop = rect.top + parseFloat(getComputedStyle(tagline).paddingTop);
-    const viewportHeight = window.innerHeight;
-    // Starts as the text enters at the bottom of the screen; complete when it reaches the middle.
-    const progress = clamp((viewportHeight * 0.92 - textTop) / (viewportHeight * 0.5), 0, 1);
-    tagline.style.setProperty('--tagline-progress', progress.toFixed(3));
+if (dotsSection) {
+  const canvas = dotsSection.querySelector('.dots-canvas');
+  const context = canvas.getContext('2d');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BRAND = '246, 131, 93';
+  const pointer = { x: -9999, y: -9999 };
+  let dots = [];
+  let links = [];
+  let width = 0;
+  let height = 0;
+  let reach = 0;
+  let progress = reduceMotion ? 1 : 0;
+  let visible = false;
+  let frame = 0;
+
+  // Fixed seed, so the picture is the same on every visit.
+  let seed = 11;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const build = () => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    width = rect.width;
+    height = rect.height;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    // One dot per cell of a loose grid, nudged randomly: scattered, but never clumped.
+    seed = 11;
+    const target = clamp(Math.round((width * height) / 15000), 34, 96);
+    const cols = Math.max(4, Math.round(Math.sqrt((target * width) / height)));
+    const rows = Math.max(4, Math.round(target / cols));
+    const cellW = width / cols;
+    const cellH = height / rows;
+    reach = Math.hypot(cellW, cellH) * 1.25;
+    dots = [];
+    for (let row = 0; row < rows; row += 1) {
+      for (let col = 0; col < cols; col += 1) {
+        dots.push({
+          bx: (col + 0.15 + random() * 0.7) * cellW,
+          by: (row + 0.15 + random() * 0.7) * cellH,
+          r: 1.4 + random() * 2.2,
+          phase: random() * Math.PI * 2,
+          speed: 0.35 + random() * 0.5,
+          x: 0,
+          y: 0,
+          order: 0,
+        });
+      }
+    }
+
+    // The single line: start at the far left and always step to the nearest dot not yet joined.
+    const left = dots.reduce((best, dot) => (dot.bx < best.bx ? dot : best), dots[0]);
+    const chain = [left];
+    const remaining = new Set(dots);
+    remaining.delete(left);
+    while (remaining.size) {
+      const last = chain[chain.length - 1];
+      let next = null;
+      let nextDistance = Infinity;
+      remaining.forEach((dot) => {
+        const distance = Math.hypot(dot.bx - last.bx, dot.by - last.by);
+        if (distance < nextDistance) {
+          next = dot;
+          nextDistance = distance;
+        }
+      });
+      remaining.delete(next);
+      chain.push(next);
+    }
+    chain.forEach((dot, index) => (dot.order = index));
+    dots = chain;
+
+    // The web: each dot also links to its two nearest neighbours that are not already its
+    // neighbours on the line.
+    const seen = new Set();
+    links = [];
+    dots.forEach((dot, i) => {
+      dots
+        .map((other, j) => ({ j, distance: Math.hypot(other.bx - dot.bx, other.by - dot.by) }))
+        .filter(({ j, distance }) => Math.abs(j - i) > 1 && distance < reach)
+        .sort((x, y) => x.distance - y.distance)
+        .slice(0, 2)
+        .forEach(({ j }) => {
+          const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          links.push([dot, dots[j], random()]);
+        });
+    });
   };
+
+  const draw = (now) => {
+    if (!dots.length) return;
+    context.clearRect(0, 0, width, height);
+    const time = reduceMotion ? 0 : now / 1000;
+    dots.forEach((dot) => {
+      dot.x = dot.bx + Math.sin(time * dot.speed + dot.phase) * 7;
+      dot.y = dot.by + Math.cos(time * dot.speed * 0.8 + dot.phase) * 7;
+    });
+
+    // The line is drawn over the first 70% of the scroll; the web fills in over the rest.
+    const head = clamp(progress / 0.7, 0, 1) * (dots.length - 1);
+    const web = clamp((progress - 0.55) / 0.4, 0, 1);
+
+    context.lineCap = 'round';
+    context.lineWidth = 1;
+    links.forEach(([a, b, delay]) => {
+      const alpha = clamp((web - delay * 0.7) / 0.3, 0, 1) * 0.28;
+      if (alpha <= 0) return;
+      context.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.stroke();
+    });
+
+    // The main line, brighter towards its moving tip.
+    context.lineWidth = 1.6;
+    const whole = Math.floor(head);
+    for (let i = 0; i < Math.min(whole, dots.length - 1); i += 1) {
+      const a = dots[i];
+      const b = dots[i + 1];
+      const freshness = clamp(1 - (head - i) / 12, 0, 1);
+      context.strokeStyle = `rgba(${BRAND}, ${0.45 + freshness * 0.5})`;
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.stroke();
+    }
+    let tip = dots[whole];
+    if (whole < dots.length - 1 && progress > 0) {
+      const a = dots[whole];
+      const b = dots[whole + 1];
+      const part = head - whole;
+      tip = { x: a.x + (b.x - a.x) * part, y: a.y + (b.y - a.y) * part };
+      context.strokeStyle = `rgba(${BRAND}, 0.95)`;
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(tip.x, tip.y);
+      context.stroke();
+    }
+
+    // Lines from the pointer to the dots around it.
+    context.lineWidth = 1;
+    dots.forEach((dot) => {
+      const distance = Math.hypot(dot.x - pointer.x, dot.y - pointer.y);
+      if (distance > reach * 1.4) return;
+      context.strokeStyle = `rgba(${BRAND}, ${(1 - distance / (reach * 1.4)) * 0.6})`;
+      context.beginPath();
+      context.moveTo(pointer.x, pointer.y);
+      context.lineTo(dot.x, dot.y);
+      context.stroke();
+    });
+
+    // Dots: dim until the line reaches them, then lit in the logo colour.
+    dots.forEach((dot) => {
+      const lit = clamp(head - dot.order + 1, 0, 1) * (progress > 0 ? 1 : 0);
+      if (lit > 0) {
+        context.fillStyle = `rgba(${BRAND}, ${0.18 * lit})`;
+        context.beginPath();
+        context.arc(dot.x, dot.y, dot.r * 3.2, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.fillStyle = lit > 0 ? `rgba(255, ${Math.round(255 - 110 * lit)}, ${Math.round(255 - 160 * lit)}, ${0.5 + lit * 0.5})` : 'rgba(255, 255, 255, 0.35)';
+      context.beginPath();
+      context.arc(dot.x, dot.y, dot.r * (1 + lit * 0.35), 0, Math.PI * 2);
+      context.fill();
+    });
+
+    // A spark at the tip while the line is still travelling.
+    if (tip && progress > 0 && head < dots.length - 1) {
+      const glow = context.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 26);
+      glow.addColorStop(0, 'rgba(255, 247, 241, 0.95)');
+      glow.addColorStop(0.25, `rgba(${BRAND}, 0.6)`);
+      glow.addColorStop(1, `rgba(${BRAND}, 0)`);
+      context.fillStyle = glow;
+      context.beginPath();
+      context.arc(tip.x, tip.y, 26, 0, Math.PI * 2);
+      context.fill();
+    }
+  };
+
+  const loop = (now) => {
+    frame = 0;
+    draw(now);
+    if (visible && !reduceMotion) frame = requestAnimationFrame(loop);
+  };
+
+  updateDots = () => {
+    if (!reduceMotion) {
+      const rect = dotsSection.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      // Starts as the section comes up the screen; finishes shortly before the stage unpins.
+      const start = viewportHeight * 0.55;
+      const travel = start + Math.max(rect.height - viewportHeight, 1) * 0.85;
+      progress = clamp((start - rect.top) / travel, 0, 1);
+      dotsSection.style.setProperty('--dots-progress', progress.toFixed(3));
+    }
+    if (reduceMotion) draw(0);
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch' || !visible) return;
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+    },
+    { passive: true }
+  );
+  document.addEventListener('pointerleave', () => {
+    pointer.x = -9999;
+    pointer.y = -9999;
+  });
+
+  new ResizeObserver(() => {
+    build();
+    draw(performance.now());
+  }).observe(canvas);
+
+  // Only animate while the section is on screen.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !frame && !reduceMotion) frame = requestAnimationFrame(loop);
+  }).observe(dotsSection);
 }
 
-/* ---------- Tagline glow (liquid light that follows the pointer) ---------- */
+/* ---------- Motto glow (liquid light that follows the pointer) ---------- */
 
-const taglineGlow = document.querySelector('.tagline-main');
+const taglineGlow = document.querySelector('.dots-motto');
 
 if (taglineGlow && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // Positions are percentages of the text box. `near` follows the pointer closely and `far`
@@ -185,7 +408,7 @@ if (aboutBanner && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 const updateOnScroll = () => {
-  updateTagline();
+  updateDots();
   updateAboutBanner();
   updateVideoDarkness();
   updatePageProgress();
