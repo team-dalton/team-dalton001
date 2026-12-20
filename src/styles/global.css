@@ -491,6 +491,12 @@ footer {
   padding: 4.5rem 0;
 }
 
+/* Home: Works fills the screen straight after the logo animation. */
+.section.is-home-works {
+  min-height: 100svh;
+  padding: 6rem 0 4rem;
+}
+
 /* First section on a page without a hero: clear the fixed navigation. */
 .section.is-first {
   padding-top: clamp(9rem, 20vh, 13rem);
@@ -505,81 +511,6 @@ footer {
   background: none;
   backdrop-filter: none;
   text-shadow: none;
-}
-
-/* "Connecting the dots": the section is taller than the screen and its stage stays pinned while
-   it scrolls past, so scrolling draws the dots and lines around the motto, which is there from
-   the start. --dots-progress (0 -> 1) is set by site.js. */
-.dots {
-  --dots-progress: 1;
-  --dots-link: clamp(0, calc((var(--dots-progress) - 0.9) / 0.1), 1);
-  position: relative;
-  height: 240vh;
-}
-
-.dots-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.dots-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.dots-copy {
-  position: relative;
-  isolation: isolate;
-  padding: 2rem 1rem;
-  text-align: center;
-}
-
-/* A soft dark pool behind the words, so the lines never cut through the lettering. */
-.dots-copy::before {
-  content: "";
-  position: absolute;
-  inset: -35% -25%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.7) 55%, rgba(0, 0, 0, 0));
-}
-
-/* Archivo Black, the typeface of the Team Dalton logo. */
-.dots-motto {
-  margin: 0;
-  font-family: "Archivo Black", var(--font-sans);
-  font-size: clamp(2.8rem, 10vw, 8.2rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  /* Liquid glow: two soft pools of light inside the letters. Their positions (--gx/--gy and
-     --hx/--hy) are moved by site.js: one follows the pointer closely, the other trails behind it,
-     and both drift on their own when the pointer is still. */
-  --gx: 30%;
-  --gy: 40%;
-  --hx: 70%;
-  --hy: 60%;
-  color: var(--brand);
-  background:
-    radial-gradient(circle at var(--gx) var(--gy), #fff7f1 0%, rgba(255, 220, 202, 0.92) 8%, rgba(255, 220, 202, 0) 30%),
-    radial-gradient(circle at var(--hx) var(--hy), #ffb696 0%, rgba(255, 182, 150, 0) 44%),
-    linear-gradient(100deg, #e5623a, var(--brand) 45%, #ff9d78);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  cursor: default;
-  filter: drop-shadow(0 0 0.25em rgba(246, 131, 93, 0.45));
-}
-
-.dots .text-link {
-  margin-top: 2.2rem;
-  opacity: var(--dots-link);
 }
 
 .section-title {
@@ -874,31 +805,46 @@ a.work-card:hover .work-card-media img {
   color: var(--text-dim);
 }
 
-/* Home page rotator: each work takes the large slot in turn. */
-
-.work-rotator {
-  margin-top: 0.6rem;
-}
+/* Home page reel. Every slide shares one grid cell, so all are as tall as the tallest; site.js
+   then moves each one up or down from there. The window is one card high plus a strip below,
+   where the next work waits. */
 
 .work-rotator-stage {
+  --reel-peek: clamp(80px, 14svh, 150px);
   display: grid;
+  /* Room above for the card's hover lift. */
+  padding: 6px 0 var(--reel-peek);
+  overflow: hidden;
+}
+
+.work-rotator.is-reel .work-rotator-stage {
+  cursor: pointer;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--reel-peek));
+  mask-image: linear-gradient(to top, transparent, #000 var(--reel-peek));
 }
 
 .work-slide {
   grid-area: 1 / 1;
-  opacity: 0;
+  min-width: 0;
   visibility: hidden;
-  transition: opacity 0.7s ease, visibility 0s linear 0.7s;
 }
 
-.work-slide.is-active {
-  opacity: 1;
+.work-slide.is-active,
+.work-rotator.is-reel .work-slide {
   visibility: visible;
-  transition: opacity 0.7s ease, visibility 0s;
+}
+
+.work-rotator.is-reel .work-slide {
+  transform-origin: top center;
+  will-change: transform, opacity;
 }
 
 .work-slide .work-card {
   height: 100%;
+}
+
+.work-slide .work-card.is-featured {
+  min-height: clamp(300px, 43svh, 480px);
 }
 
 /* Timer bar: runs from 0 to 100% across one full round of all the works. Each work moves it
@@ -924,7 +870,8 @@ a.work-card:hover .work-card-media img {
   animation: work-rotator-bar var(--rotator-interval, 6s) linear both;
 }
 
-.work-rotator.is-paused .work-rotator-bar-fill {
+.work-rotator.is-paused .work-rotator-bar-fill,
+.work-rotator.is-waiting .work-rotator-bar-fill {
   animation-play-state: paused;
 }
 
@@ -1732,15 +1679,6 @@ html:not(.js) .reveal {
     transform: none;
     filter: none;
     transition: none;
-  }
-
-  /* No scroll drawing: the finished picture sits in a normal screen-high section. */
-  .dots {
-    height: auto;
-  }
-
-  .dots-stage {
-    position: relative;
   }
 
   .topic-modal-frame,
