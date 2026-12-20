@@ -502,18 +502,58 @@ if (topicModal && pointChips.length) {
 
 /* ---------- Principal details (About page) ---------- */
 
-// <dialog> handles Escape, keeping focus inside, and returning focus to the picture by itself.
+// The round picture glides from the page into the box, and back again on closing. This uses the
+// browser's view transitions: give the picture the same name before and after the change, and the
+// browser moves it between the two places (timing in global.css). Elsewhere the box simply opens.
+let isGliding = false;
+
+const glidePicture = (from, to, change) => {
+  const canGlide = document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!canGlide || isGliding) {
+    change();
+    return;
+  }
+  isGliding = true;
+  from.style.viewTransitionName = 'principal-picture';
+  const transition = document.startViewTransition(() => {
+    from.style.viewTransitionName = '';
+    to.style.viewTransitionName = 'principal-picture';
+    change();
+  });
+  // Rejects if the browser skips the animation (e.g. in a background tab); the box still opens.
+  transition.ready.catch(() => {});
+  transition.finished.finally(() => {
+    to.style.viewTransitionName = '';
+    isGliding = false;
+  });
+};
+
+// <dialog> handles keeping focus inside, and returning focus to the picture, by itself.
 document.querySelectorAll('[data-dialog]').forEach((trigger) => {
   const dialog = document.getElementById(trigger.dataset.dialog);
   if (!dialog) return;
+  const pagePicture = trigger.querySelector('.principal-picture');
+  const dialogPicture = dialog.querySelector('.principal-picture');
+
+  const close = () => {
+    if (dialog.open) glidePicture(dialogPicture, pagePicture, () => dialog.close());
+  };
 
   trigger.addEventListener('click', () => {
-    dialog.showModal();
-    document.body.classList.add('modal-open');
+    if (isGliding) return;
+    glidePicture(pagePicture, dialogPicture, () => {
+      dialog.showModal();
+      document.body.classList.add('modal-open');
+    });
   });
   dialog.addEventListener('click', (event) => {
     // The dialog has no padding, so a click on the element itself is a click outside the box.
-    if (event.target === dialog || event.target.closest('[data-dialog-close]')) dialog.close();
+    if (event.target === dialog || event.target.closest('[data-dialog-close]')) close();
+  });
+  // Escape
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
   });
   dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
 });

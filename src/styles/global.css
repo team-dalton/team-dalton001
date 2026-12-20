@@ -1560,6 +1560,56 @@ body.modal-open {
   text-align: left;
 }
 
+/* Opening and closing (see "Principal details" in site.js): the picture glides between the page
+   and the box, the box fades and grows around it, and the text rises in line by line. */
+.principal-dialog[open] {
+  view-transition-name: principal-dialog;
+}
+
+::view-transition-group(principal-picture) {
+  z-index: 1;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-new(principal-dialog) {
+  animation: principal-dialog-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(principal-dialog) {
+  animation: principal-dialog-in 0.3s ease reverse both;
+}
+
+@keyframes principal-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.principal-dialog[open] .principal-dialog-text > * {
+  animation: principal-text-in 0.55s ease both;
+}
+
+.principal-dialog[open] .principal-dialog-text > :nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.principal-dialog[open] .principal-dialog-text > :nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.principal-dialog[open] .principal-dialog-text > :nth-child(3) {
+  animation-delay: 0.35s;
+}
+
+@keyframes principal-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 .principal-dialog::backdrop {
   background: rgba(0, 0, 0, 0.72);
 }
@@ -1804,6 +1854,10 @@ html:not(.js) .reveal {
   .work-card-media img,
   .gallery-item img {
     transition: none;
+  }
+
+  .principal-dialog[open] .principal-dialog-text > * {
+    animation: none;
   }
 
   /* On its own: browsers without ::details-content would skip the whole list above. */
