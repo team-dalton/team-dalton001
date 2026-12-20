@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Backdrop from '../../components/Backdrop.astro';
 import HouseMap from '../../components/HouseMap.astro';
+import ZoomImage from '../../components/ZoomImage.astro';
 import { url } from '../../lib/url';
 
 const facts = [
@@ -31,9 +32,9 @@ const steps = [
 ];
 
 const roles = [
-  { title: '案内人', who: '各スモールハウスに1名', text: '訪れた留学生にハウスを紹介し、質問に答えます。' },
-  { title: '連絡係', who: '各スモールハウスに1名', text: '企画の情報をハウス全体に届けます。' },
-  { title: '各ハウス代表', who: 'A・L・Nハウス', text: 'A・L・Nハウスからも代表者を募集します(高等部が望ましい)。' },
+  { title: '案内人', who: '各スモールハウスに1名', text: '訪れた留学生にハウスを紹介し、質問に回答' },
+  { title: '連絡係', who: '各スモールハウスに1名', text: '企画の情報をハウス全体に伝達' },
+  { title: '各ハウス代表', who: 'A・L・Nハウス', text: 'A・L・Nハウスからも代表者を募集(高等部が望ましい)' },
 ];
 ---
 
@@ -97,7 +98,7 @@ const roles = [
 
     <section class="section is-tight container tracked-section" id="principles">
       <h2 class="section-title">第1回から得られた3つの指針</h2>
-      <p class="lead reveal">第1回の振り返りから、今後の企画の土台となる指針をまとめました。</p>
+      <p class="lead reveal">第1回の振り返りから導いた、今後の企画の土台となる指針</p>
       <ol class="principles">
         {
           principles.map((item, i) => (
@@ -114,7 +115,7 @@ const roles = [
     <section class="section container tracked-section" id="second">
       <h2 class="section-title">第2回に向けて ― 全6ハウスへの拡大</h2>
       <p class="lead reveal">
-        第2回では、対象をA・L・Nハウスを含む全6ハウスに広げることを検討しています。留学前の準備をより丁寧に設計した、次のモデルを予定しています。
+        A・L・Nハウスを含む全6ハウスへの拡大を検討中。留学前の準備をより丁寧に設計した、次のモデルを予定。
       </p>
 
       <h3 class="subtitle reveal">新しい4ステップモデル</h3>
@@ -128,6 +129,14 @@ const roles = [
           ))
         }
       </ol>
+
+      <h3 class="subtitle reveal">第2回ハウス間留学 モデル図</h3>
+      <ZoomImage
+        src="/media/house-exchange/model.webp"
+        alt="第2回ハウス間留学のモデル図。準備として、運営係の選定、各スモハの参加表明、ハウスマスターとの協議を行う。その後、1. 自スモハの特徴を話し合う、2. 1ページ資料にまとめる、3. 他スモハの資料を読み比べる、4. 留学する、5. 留学からの学びを共有する、6. スモハとして解決に取り組む、の6段階を数ヶ月に一回くり返す。右上は、運営本部の6人が各ハウスの運営係とつながる体制図。"
+        width={2000}
+        height={1419}
+      />
 
       <h3 class="subtitle reveal">新設予定の役割</h3>
       <ul class="roles reveal">
