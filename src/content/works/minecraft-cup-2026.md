@@ -4,7 +4,8 @@ sansTitle: true
 year: 2026
 event: Minecraft Cup 2026
 theme: β世代の未来のまち
-awards: []  # 結果が出たら「  - 賞の名前」の形で追加
+awards:
+  - 東京都クリエイティブ賞
 draft: false
 # 動画・カバー・記念写真は public/media/minecraft-cup-2026/ の
 # main.mp4・poster.jpg・photo.webp が自動で使われます。
