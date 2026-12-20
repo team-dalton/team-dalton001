@@ -7,6 +7,7 @@ event: Minecraft Cup 2026
 theme: β世代の未来のまち
 awards:
   - 東京都クリエイティブ賞
+photoCaption: 地区大会 TIBにて
 draft: false
 # 動画・カバー・記念写真は public/media/minecraft-cup-2026/ の
 # main.mp4・poster.jpg・photo.webp が自動で使われます。
