@@ -1658,10 +1658,6 @@ body.modal-open {
   line-height: 1.3;
 }
 
-.principal.is-lead .principal-name {
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-}
-
 .principal-dialog {
   width: min(760px, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
