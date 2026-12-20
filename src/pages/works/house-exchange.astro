@@ -1,0 +1,436 @@
+---
+import Base from '../../layouts/Base.astro';
+import Backdrop from '../../components/Backdrop.astro';
+import HouseMap from '../../components/HouseMap.astro';
+import { url } from '../../lib/url';
+
+const facts = [
+  { label: '期間', value: '2026年9月14日(月)〜18日(金)' },
+  { label: '参加ハウス', value: 'Dハウス・Tハウス・Oハウス' },
+  { label: '形式', value: 'SH4回・LH1回の時間を活用した相互訪問' },
+];
+
+const process = [
+  '事前に各ハウスのリーダー会議で企画を説明しました。',
+  '各スモールハウスが課題を書き出し、全ハウスで一覧にして共有しました。',
+  'その一覧をもとに訪問先を決めました。',
+  '留学後は学びを各ハウスのリーダー会議で共有し、受け入れ先のハウスアドバイザーにもフィードバックを届けました。',
+];
+
+const principles = [
+  { title: '余裕のあるスケジュール設計', text: '準備と対話に十分な時間を確保する' },
+  { title: 'ハウス全員の声を起点にする', text: 'リーダーだけでなく、スモールハウス全員で課題を定める' },
+  { title: '学びを言葉にして残す', text: '留学後の振り返りを、仕組みの一部として組み込む' },
+];
+
+const steps = [
+  { title: '自己発見', text: 'スモールハウス全員で、自分たちの特徴・強み・伸ばせる点を話し合い、1枚のスライドにまとめる' },
+  { title: 'マッチング', text: '各ハウスのスライドをもとに、課題に合った留学先と、ハウスを代表して留学するメンバーを決める' },
+  { title: '留学', text: 'ハウスの代表として一定期間訪問し、課題解決のヒントを集める' },
+  { title: '還元', text: '持ち帰った知見を、自分のハウスの課題解決に生かす' },
+];
+
+const roles = [
+  { title: '案内人', who: '各スモールハウスに1名', text: '訪れた留学生にハウスを紹介し、質問に答えます。' },
+  { title: '連絡係', who: '各スモールハウスに1名', text: '企画の情報をハウス全体に届けます。' },
+  { title: '各ハウス代表', who: 'A・L・Nハウス', text: 'A・L・Nハウスからも代表者を募集します(高等部が望ましい)。' },
+];
+---
+
+<Base
+  title="ハウス間留学"
+  description="Team Daltonは、ハウスの枠を越えて運営の知見を共有する取り組み「ハウス間留学」を進めています。"
+  image="/media/house-exchange/poster.jpg"
+>
+  <Backdrop slot="backdrop" image="/media/categories/campus.webp" />
+
+  <header class="hero is-short" id="top">
+    <div class="hero-content container">
+      <p class="eyebrow">2026 ・ Campus</p>
+      <h1 class="main-title is-sans is-work-name">ハウス間留学</h1>
+      <p class="secondary-title">ビッグハウスの枠を越えた学びの仕組みへ</p>
+    </div>
+  </header>
+
+  <main data-darken-end>
+    <section class="section is-tight container">
+      <p class="intro reveal">
+        Team Daltonは、ハウスの枠を越えて運営の知見を共有する取り組み「ハウス間留学」を進めています。2026年9月にD・T・Oハウスで第1回を実施しました。現在は全6ハウスでの第2回に向けて準備を進めています。
+      </p>
+    </section>
+
+    <section class="section is-tight container tracked-section about" id="about">
+      <div>
+        <h2 class="section-title">ハウス間留学とは</h2>
+        <div class="prose reveal">
+          <p>
+            ドルトンの各ハウスには、それぞれが積み上げてきた運営の工夫があります。ハウス間留学は、その知見をビッグハウスの間で行き来させる取り組みです。
+          </p>
+          <p>
+            各スモールハウスが自分たちの課題を言葉にします。その課題に取り組んだ経験のある他ハウスを訪ね、解決のヒントを持ち帰ります。訪問した側も、外からの視点で気づいたことを受け入れ先に返します。この相互の学びを通じて、学校全体のハウス運営の質を高めることを目指しています。
+          </p>
+        </div>
+      </div>
+      <HouseMap />
+    </section>
+
+    <section class="section container tracked-section" id="first">
+      <h2 class="section-title">第1回 実施報告</h2>
+      <dl class="facts reveal">
+        {
+          facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="lead reveal">第1回では、3つのビッグハウスのハウスリーダーが同じ期間にお互いのハウスを訪問しました。</p>
+      <ol class="process">
+        {process.map((item) => <li class="reveal">{item}</li>)}
+      </ol>
+      <p class="outcome reveal">
+        これにより、これまでなかった<strong>「ハウス間の横の学びの回路」</strong>が初めて形になりました。
+      </p>
+    </section>
+
+    <section class="section is-tight container tracked-section" id="principles">
+      <h2 class="section-title">第1回から得られた3つの指針</h2>
+      <p class="lead reveal">第1回の振り返りから、今後の企画の土台となる指針をまとめました。</p>
+      <ol class="principles">
+        {
+          principles.map((item, i) => (
+            <li class="reveal">
+              <span class="number" aria-hidden="true">{i + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="section container tracked-section" id="second">
+      <h2 class="section-title">第2回に向けて ― 全6ハウスへの拡大</h2>
+      <p class="lead reveal">
+        第2回では、対象をA・L・Nハウスを含む全6ハウスに広げることを検討しています。留学前の準備をより丁寧に設計した、次のモデルを予定しています。
+      </p>
+
+      <h3 class="subtitle reveal">新しい4ステップモデル</h3>
+      <ol class="steps reveal">
+        {
+          steps.map((step) => (
+            <li>
+              <h4>{step.title}</h4>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h3 class="subtitle reveal">新設予定の役割</h3>
+      <ul class="roles reveal">
+        {
+          roles.map((role) => (
+            <li>
+              <h4>{role.title}</h4>
+              <span class="who">{role.who}</span>
+              <p>{role.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section is-tight container">
+      <a class="text-link" href={url('/works/')}>← All Works</a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* The serif font's numerals sit unevenly among Japanese characters (第1回). */
+  .section-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  h2,
+  h3,
+  h4 {
+    word-break: auto-phrase;
+  }
+
+  .intro {
+    max-width: 46rem;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  /* First exchange */
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 0 2.4rem;
+    border-block: 1px solid var(--border-soft);
+  }
+
+  .facts div {
+    padding: 1.5rem;
+  }
+
+  .facts div:first-child {
+    padding-left: 0;
+  }
+
+  .facts div + div {
+    border-left: 1px solid var(--border-soft);
+  }
+
+  dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  dd {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.6;
+    word-break: auto-phrase;
+  }
+
+  .process {
+    position: relative;
+    max-width: 46rem;
+    margin: 2rem 0 0;
+    padding: 0 0 0 2.4rem;
+    list-style: none;
+  }
+
+  .process::before {
+    content: "";
+    position: absolute;
+    left: 0.4rem;
+    top: 0.9rem;
+    bottom: 0.9rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--brand), rgba(246, 131, 93, 0.2));
+  }
+
+  .process li {
+    position: relative;
+    line-height: 1.8;
+  }
+
+  .process li + li {
+    margin-top: 1.3rem;
+  }
+
+  .process li::before {
+    content: "";
+    position: absolute;
+    left: -2.4rem;
+    top: 0.45rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    box-sizing: border-box;
+    border: 2px solid var(--brand);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .outcome {
+    max-width: none;
+    margin-top: 4rem;
+    text-align: center;
+    color: var(--text);
+    word-break: auto-phrase;
+  }
+
+  .outcome strong {
+    display: block;
+    margin: 0.5rem 0;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--brand);
+  }
+
+  /* Three principles */
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4rem;
+    margin: 2.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .number {
+    font-family: var(--font-serif);
+    font-variant-numeric: lining-nums;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brand);
+  }
+
+  .principles h3 {
+    margin: 0.6rem 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  /* Second exchange */
+
+  .subtitle {
+    margin: 4rem 0 1.8rem;
+    font-size: 1.35rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    position: relative;
+    padding: 3.4rem 1.6rem 0 0;
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    box-sizing: border-box;
+    border: 2px solid var(--brand);
+    border-radius: 50%;
+    background: #2a1510;
+    font-weight: 800;
+  }
+
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    left: 2.4rem;
+    right: 0;
+    height: 2px;
+    background: rgba(246, 131, 93, 0.45);
+  }
+
+  h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .steps p,
+  .roles p {
+    font-size: 0.95rem;
+  }
+
+  .roles {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-soft);
+    list-style: none;
+  }
+
+  .roles li {
+    display: grid;
+    grid-template-columns: 10rem 13rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .roles h4 {
+    margin: 0;
+  }
+
+  .who {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  @media (max-width: 900px) {
+    .about,
+    .facts,
+    .principles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about {
+      gap: 2.5rem;
+    }
+
+    .facts div,
+    .facts div:first-child {
+      padding: 1.1rem 0;
+    }
+
+    .facts div + div {
+      border-left: 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* The steps run downwards instead of across. */
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .steps li {
+      padding: 0.35rem 0 2rem 3.8rem;
+    }
+
+    .steps li:last-child {
+      padding-bottom: 0;
+    }
+
+    .steps li:not(:last-child)::after {
+      top: 2.4rem;
+      bottom: 0;
+      left: 1.15rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+
+    .roles li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+    }
+  }
+</style>

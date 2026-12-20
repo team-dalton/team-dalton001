@@ -7,7 +7,7 @@ import { url, getWorks } from '../../lib/url';
 
 export async function getStaticPaths() {
   // Works with a hand-built page of their own in this folder.
-  const CUSTOM_PAGES = ['dalton-tokyo'];
+  const CUSTOM_PAGES = ['dalton-tokyo', 'house-exchange'];
   const works = await getWorks();
   return works
     .filter((work) => !work.data.draft && !CUSTOM_PAGES.includes(work.id))
