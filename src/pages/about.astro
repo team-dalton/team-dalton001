@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { url, CONTACT_URL } from '../lib/url';
+import { team, projectNames, type Rank } from '../lib/team';
 
 const about = [
   'Team Daltonはドルトン東京学園中等部高等部を拠点に、身近な学校での課題から地域の課題、そして日本としての課題に向き合い、それらの解決に取り組むデザインチームです。',
@@ -17,7 +18,7 @@ interface Principal {
   linkedin?: string;
 }
 
-const principals: Principal[] = [
+const principalDetails: Principal[] = [
   {
     name: 'Taichi Sudoh',
     photo: '/media/principal.webp',
@@ -29,9 +30,16 @@ const principals: Principal[] = [
   },
 ];
 
-// Places on the right-hand side. Unused ones show as faint empty circles on wide screens.
-const SIDE_PLACES = 4;
-const emptyPlaces = Math.max(SIDE_PLACES - (principals.length - 1), 0);
+const profiles = team.map((person) => ({
+  ...principalDetails.find((detail) => detail.name === person.name),
+  ...person,
+}));
+const groups: { rank: Rank; title: string }[] = [
+  { rank: 'Principal', title: 'Principals' },
+  { rank: 'Member', title: 'Members' },
+  { rank: 'Advisor', title: 'Advisors' },
+];
+
 const initials = (name: string) => name.split(' ').map((part) => part[0]).join('');
 
 // Oldest first. Add a new year at the end.
@@ -55,19 +63,31 @@ const history = [
 
   <main>
     <section class="section is-after-banner container tracked-section is-centered" id="team">
-      <p class="eyebrow section-eyebrow">About</p>
-      <h1 class="section-title">Team Dalton</h1>
+      <h1 class="section-title">About</h1>
       <p class="lead reveal">
         {about[0]}<br />{about[1]}
       </p>
     </section>
 
-    <section class="section is-tight container tracked-section is-centered" id="principals">
-      <h2 class="section-title">Principals</h2>
-      <div class="principals reveal">
+    {groups.map(({ rank, title }) => (
+    <section class="section is-tight container tracked-section is-centered" id={title.toLowerCase()}>
+      <details class="rank-group">
+      <summary><h2 class="section-title">{title}</h2><span class="rank-count">{profiles.filter((person) => person.rank === rank).length}</span></summary>
+      {rank === 'Member' ? (
+        <ul class="member-list">
+          {profiles.filter((person) => person.rank === rank).map((person) => (
+            <li>
+              <span class="member-name">{person.name}</span>
+              <span class="member-projects">{person.projects.map((project) => projectNames[project]).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+      <>
+      <div class="principals">
         {
-          principals.map((person, i) => (
-            <button class:list={['principal', { 'is-lead': i === 0 }]} type="button" aria-haspopup="dialog" data-dialog={`principal-${i}`}>
+          profiles.filter((person) => person.rank === rank).map((person, i) => (
+            <button class:list={['principal', { 'is-lead': rank === 'Principal' && i === 0 }]} type="button" aria-haspopup="dialog" data-dialog={`profile-${person.name.replaceAll(' ', '-')}`}>
               <span class="principal-picture">
                 {person.photo ? (
                   <img class="principal-photo" src={url(person.photo)} alt="" width="894" height="894" loading="lazy" />
@@ -79,12 +99,11 @@ const history = [
             </button>
           ))
         }
-        {Array.from({ length: emptyPlaces }, () => <div class="principal-empty" aria-hidden="true" />)}
       </div>
 
       {
-        principals.map((person, i) => (
-          <dialog class="principal-dialog" id={`principal-${i}`} aria-labelledby={`principal-${i}-name`}>
+        profiles.filter((person) => person.rank === rank).map((person) => (
+          <dialog class="principal-dialog" id={`profile-${person.name.replaceAll(' ', '-')}`} aria-labelledby={`profile-${person.name.replaceAll(' ', '-')}-name`}>
             <div class="principal-dialog-body">
               <button class="principal-dialog-close" type="button" aria-label="閉じる" data-dialog-close>×</button>
               <div class="principal-picture">
@@ -95,8 +114,12 @@ const history = [
                 )}
               </div>
               <div class="principal-dialog-text">
-                <h3 id={`principal-${i}-name`}>{person.name}</h3>
-                <p>{person.bio ?? 'プロフィールは準備中です。'}</p>
+                <h3 id={`profile-${person.name.replaceAll(' ', '-')}-name`}>{person.name}</h3>
+                <p class="profile-rank">{person.rank}</p>
+                {person.bio && <p>{person.bio}</p>}
+                <ul class="profile-projects" aria-label="関連プロジェクト">
+                  {person.projects.map((project) => <li>{projectNames[project]}</li>)}
+                </ul>
                 {person.linkedin && (
                   <a class="principal-linkedin" href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} の LinkedIn`}>
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -113,7 +136,11 @@ const history = [
           </dialog>
         ))
       }
+      </>
+      )}
+      </details>
     </section>
+    ))}
 
     <section class="section is-tight container tracked-section history" id="awards">
       <div>

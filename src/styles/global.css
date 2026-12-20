@@ -1455,12 +1455,127 @@ body.modal-open {
   justify-content: center;
 }
 
+.rank-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 1rem;
+}
+
+.rank-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rank-group {
+  interpolate-size: allow-keywords;
+}
+
+.rank-group::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: clip;
+  transition: height 0.45s ease, opacity 0.3s ease, content-visibility 0.45s allow-discrete;
+}
+
+.rank-group[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-group::details-content {
+    transition: none;
+  }
+}
+
+.rank-group > summary .section-title {
+  margin: 0;
+}
+
+.rank-group > summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.7rem;
+  color: var(--brand);
+}
+
+.rank-group[open] > summary::after {
+  content: "−";
+}
+
+.rank-count,
+.member-projects {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.member-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+  text-align: left;
+}
+
+.member-list li {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.member-name {
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .member-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 .principals {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem;
   max-width: 900px;
   margin: 0.6rem auto 0;
+}
+
+#members .principals,
+#advisors .principals {
+  grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+#members .principal-picture,
+#advisors .principal-picture {
+  max-width: 145px;
+}
+
+.profile-rank {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.profile-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-projects li {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
 }
 
 .principal {
@@ -1477,10 +1592,17 @@ body.modal-open {
   cursor: pointer;
 }
 
-/* The first person: as tall as two rows of the others. */
-.principal.is-lead {
-  grid-column: span 2;
-  grid-row: span 2;
+#principals .principals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  margin-top: 2rem;
+}
+
+#principals .principal {
+  width: min(42%, 260px);
 }
 
 /* The round frame. */

@@ -334,11 +334,9 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
 
   const INTERVAL = 6000;
   const ROLL_TIME = 1100;
-  const SPIN_TIME = 2200;
   const GAP = 20;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const easeInOut = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
-  const easeOut = (t) => 1 - (1 - t) ** 4;
   const wrap = (value) => ((value % count) + count) % count;
   // How far the reel has turned, counted in works. It only ever grows, so it always rolls upwards.
   let position = 0;
@@ -423,17 +421,9 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
   place();
   markCurrent();
 
-  // The timer only runs while the reel is on screen. The first time it appears, it spins once
-  // through every work and settles on the first.
-  let hasSpun = false;
   new IntersectionObserver(
     ([entry]) => {
       rotator.classList.toggle('is-waiting', !entry.isIntersecting);
-      if (!entry.isIntersecting || hasSpun) return;
-      hasSpun = true;
-      target += count;
-      markCurrent();
-      rollTo(SPIN_TIME, easeOut);
     },
     { threshold: 0.3 }
   ).observe(rotator);
