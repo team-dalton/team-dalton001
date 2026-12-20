@@ -2008,8 +2008,8 @@ html:not(.js) .reveal {
   }
 }
 
-/* Work titles on the home cards break at a space rather than inside a Japanese word. */
+/* Work titles on the home cards break between phrases rather than inside a Japanese word. */
 .work-slide h3 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  word-break: auto-phrase;
+  text-wrap: balance;
 }

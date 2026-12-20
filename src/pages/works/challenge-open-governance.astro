@@ -42,17 +42,17 @@ const downloads = [
 ---
 
 <Base
-  title="Challenge!! オープンガバナンス"
+  title="まちの写真マガジンを作る会 | Challenge!! オープンガバナンス"
   description="チャレンジ!!オープンガバナンス(COG)2026で、Team Daltonが世田谷区に提案した「まちの写真マガジンを作る会」。"
-  image="/media/categories/civic.webp"
+  image="/media/challenge-open-governance/poster.jpg"
 >
-  <Backdrop slot="backdrop" image="/media/categories/civic.webp" />
+  <Backdrop slot="backdrop" image="/media/challenge-open-governance/background.webp" />
 
   <header class="hero is-short" id="top">
     <div class="hero-content container">
       <p class="eyebrow">2026 ・ Civic</p>
-      <h1 class="main-title is-sans is-work-name">Challenge!! オープンガバナンス</h1>
-      <p class="secondary-title">世田谷区への提案「まちの写真マガジンを作る会」</p>
+      <h1 class="main-title is-sans is-work-name">まちの写真マガジンを作る会</h1>
+      <p class="secondary-title">Challenge!! オープンガバナンス 世田谷区への提案</p>
     </div>
   </header>
 
@@ -105,7 +105,7 @@ const downloads = [
     </section>
 
     <section class="section container tracked-section" id="idea">
-      <h2 class="section-title">まちの写真マガジンを作る会</h2>
+      <h2 class="section-title">アイデア</h2>
       <div class="split">
         <div class="prose reveal">
           <p>
@@ -213,17 +213,20 @@ const downloads = [
 </Base>
 
 <style>
+  /* Show this background's colours with less dimming than on other pages. */
+  :global(.video-stage .backdrop-image) {
+    filter: brightness(0.7);
+  }
+
+  :global(.video-stage .video-vignette) {
+    background: linear-gradient(130deg, rgba(9, 11, 15, 0.6) 15%, rgba(9, 11, 15, 0.15) 60%);
+  }
+
   /* The serif font's numerals sit unevenly among Japanese characters. */
   .section-title {
     font-family: var(--font-sans);
     font-weight: 800;
     text-wrap: balance;
-  }
-
-  /* Break the title at its space, not inside オープンガバナンス. */
-  .main-title {
-    word-break: keep-all;
-    overflow-wrap: anywhere;
   }
 
   p,
@@ -234,6 +237,7 @@ const downloads = [
   h2,
   h3,
   h4,
+  .main-title,
   .secondary-title,
   .rows p,
   .steps p,

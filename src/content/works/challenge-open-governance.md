@@ -1,10 +1,11 @@
 ---
-title: "Challenge!! オープンガバナンス"
+title: まちの写真マガジンを作る会
 sansTitle: true
 year: 2026
 category: Civic
-cover: /media/categories/civic.webp
-summary: 国籍を問わない親子でまちを歩き、写真と対話を一冊に残す「まちの写真マガジンを作る会」を世田谷区に提案。
+event: "Challenge!! オープンガバナンス"
+cover: /media/challenge-open-governance/background.webp
+summary: 国籍を問わない親子でまちを歩き、写真と対話を一冊に残すアイデアを世田谷区に提案。
 ---
 
 <!-- This work has its own hand-built page: src/pages/works/challenge-open-governance.astro -->
