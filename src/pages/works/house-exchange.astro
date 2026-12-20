@@ -32,12 +32,12 @@ const preparation = [
 ];
 
 const steps = [
-  { title: '特徴を話し合う', who: 'メンバー全員', text: '自分たちのスモールハウスの良い点・改善点から、共通の「解決したい問題」を決める' },
-  { title: '1ページ資料にまとめる', who: '運営係・留学者', text: '運営側のテンプレートを使って作成' },
-  { title: '他ハウスの資料を読み比べる', who: '留学者', text: '解決したい問題のヒントになるスモールハウスを見つける' },
-  { title: '留学する', who: '運営本部・運営係・留学者', text: '見つけたスモールハウスに留学し、問題を意識しながら学習する' },
-  { title: '学びを共有する', who: 'メンバー全員', text: '解決したい問題について、学んだことをスモールハウス内で共有する' },
-  { title: '解決に取り組む', who: 'メンバー全員', text: '全員が問題に対する共通の意識や情報を持った上で、解決に導く' },
+  { title: '特徴を話し合う', text: '良い点・改善点から「解決したい問題」を決める' },
+  { title: '1ページ資料にまとめる', text: '運営側のテンプレートを使って作成' },
+  { title: '他ハウスの資料を読み比べる', text: '問題解決のヒントになるスモールハウスを見つける' },
+  { title: '留学する', text: '問題を意識しながら学習する' },
+  { title: '学びを共有する', text: '学んだことを自分のスモールハウスに伝える' },
+  { title: '解決に取り組む', text: '共通の意識や情報を持ち、全員で解決に導く' },
 ];
 ---
 
@@ -140,7 +140,6 @@ const steps = [
           steps.map((step) => (
             <li>
               <h4>{step.title}</h4>
-              <span class="who">{step.who}</span>
               <p>{step.text}</p>
             </li>
           ))
@@ -322,28 +321,35 @@ const steps = [
     font-size: 1.35rem;
   }
 
+  /* One line runs through the six steps and ends in the repeat sign. */
   .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 2.8rem;
     margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: step;
   }
 
-  .steps li {
+  .steps li,
+  .cycle {
     position: relative;
-    padding: 3.4rem 1.6rem 0 0;
+    padding-left: 3.8rem;
+    line-height: 2.4rem;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    padding-bottom: 1.4rem;
     counter-increment: step;
   }
 
-  .steps li::before {
+  .steps li::before,
+  .cycle::before {
     content: counter(step);
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 1;
     display: grid;
     place-items: center;
     width: 2.4rem;
@@ -352,28 +358,41 @@ const steps = [
     border: 2px solid var(--brand);
     border-radius: 50%;
     background: #2a1510;
+    color: #fff;
     font-weight: 800;
+    line-height: 1;
   }
 
-  .steps li:not(:last-child)::after {
+  .steps li::after {
     content: "";
     position: absolute;
-    top: 1.15rem;
-    left: 2.4rem;
-    right: 0;
-    height: 2px;
+    top: 2.4rem;
+    bottom: 0;
+    left: 1.15rem;
+    width: 2px;
     background: rgba(246, 131, 93, 0.45);
   }
 
+  .steps h4 {
+    margin: 0;
+  }
+
   .steps p {
-    margin-top: 0.4rem;
+    line-height: inherit;
   }
 
   .cycle {
     max-width: none;
-    margin-top: 2.6rem;
     font-weight: 700;
     color: var(--brand);
+  }
+
+  .cycle::before {
+    content: "↻" / "";
+    border-color: transparent;
+    background: var(--brand);
+    color: #1a0d08;
+    font-size: 1.3rem;
   }
 
   h4 {
@@ -381,7 +400,6 @@ const steps = [
     font-size: 1.2rem;
   }
 
-  .steps p,
   .preparation p {
     font-size: 0.95rem;
   }
@@ -433,27 +451,13 @@ const steps = [
       border-top: 1px solid var(--border-soft);
     }
 
-    /* The steps run downwards instead of across. */
-    .steps {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0;
-    }
-
     .steps li {
-      padding: 0.35rem 0 2rem 3.8rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 1.6rem;
     }
 
-    .steps li:last-child {
-      padding-bottom: 0;
-    }
-
-    .steps li:not(:last-child)::after {
-      top: 2.4rem;
-      bottom: 0;
-      left: 1.15rem;
-      right: auto;
-      width: 2px;
-      height: auto;
+    .steps p {
+      line-height: 1.7;
     }
 
     .preparation li {
