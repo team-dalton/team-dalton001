@@ -36,9 +36,11 @@ const {
 const { Content } = await render(work);
 const hasBody = (work.body ?? '').trim().length > 0;
 const description = summary ?? (event && theme ? `${event}「${theme}」出場作品「${title}」` : undefined);
+// Minecraft Cup entries carry the Minecraft notice in the footer.
+const isMinecraft = /minecraft/i.test(`${title} ${event ?? ''}`);
 ---
 
-<Base title={event ? `${title} | ${event}` : title} description={description} image={cover}>
+<Base title={event ? `${title} | ${event}` : title} description={description} image={cover} minecraft={isMinecraft}>
   <Backdrop slot="backdrop" image={cover} />
 
   <header class="hero is-short" id="top">

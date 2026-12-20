@@ -8,6 +8,8 @@ interface Props {
   image?: string;
   // Hide the logo in the navigation (the home page shows the logo animation instead)
   hideBrand?: boolean;
+  // Minecraft projects: show Mojang's required "not an official product" line in the footer
+  minecraft?: boolean;
 }
 
 const {
@@ -15,6 +17,7 @@ const {
   description = 'Team Dalton は、将来も輝ける学校・地域・日本を目指すデザインチームです。',
   image = '/media/team-dalton-cover.webp',
   hideBrand = false,
+  minecraft = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | Team Dalton` : 'Team Dalton';
@@ -99,7 +102,11 @@ const copyrightYears = currentYear > FIRST_YEAR ? `${FIRST_YEAR}–${currentYear
       </div>
       <div class="footer-legal">
         <p>© {copyrightYears} Team Dalton. All rights reserved.</p>
-        <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+        {
+          minecraft && (
+            <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+          )
+        }
       </div>
     </footer>
 
