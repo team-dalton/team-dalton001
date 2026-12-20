@@ -513,6 +513,73 @@ footer {
   text-shadow: none;
 }
 
+/* Both tagline lines are set to the same width, so the block reads as a rectangle:
+   the font sizes are the block width divided by each line's character count. */
+.tagline {
+  --tagline-width: min(88vw, 620px);
+  /* 0 -> 1 as the section scrolls into view (set in site.js). The three parts appear in sequence:
+     the small line rises in, the large line sharpens out of a blur, then the link fades in. */
+  --tagline-progress: 1;
+  --tagline-lead: clamp(0, calc(var(--tagline-progress) / 0.45), 1);
+  --tagline-main: clamp(0, calc((var(--tagline-progress) - 0.25) / 0.6), 1);
+  --tagline-link: clamp(0, calc((var(--tagline-progress) - 0.8) / 0.2), 1);
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 80svh;
+  text-align: center;
+}
+
+.tagline p {
+  width: var(--tagline-width);
+  max-width: none;
+  margin-inline: auto;
+  text-align: justify;
+  text-align-last: justify;
+  text-justify: inter-character;
+  letter-spacing: 0;
+}
+
+.tagline-lead {
+  font-size: calc(var(--tagline-width) / 18.3);
+  color: #fff;
+  font-weight: 400;
+  line-height: 1.6;
+  opacity: var(--tagline-lead);
+  transform: translateY(calc((1 - var(--tagline-lead)) * 24px));
+}
+
+.tagline-main {
+  margin-top: 0.2rem;
+  font-size: calc(var(--tagline-width) / 7.1);
+  font-weight: 800;
+  line-height: 1.3;
+  /* Liquid glow: two soft pools of light inside the letters. Their positions (--gx/--gy and
+     --hx/--hy) are moved by site.js: one follows the pointer closely, the other trails behind it,
+     and both drift on their own when the pointer is still. */
+  --gx: 30%;
+  --gy: 40%;
+  --hx: 70%;
+  --hy: 60%;
+  color: var(--brand);
+  background:
+    radial-gradient(circle at var(--gx) var(--gy), #fff7f1 0%, rgba(255, 220, 202, 0.92) 8%, rgba(255, 220, 202, 0) 30%),
+    radial-gradient(circle at var(--hx) var(--hy), #ffb696 0%, rgba(255, 182, 150, 0) 44%),
+    linear-gradient(100deg, #e5623a, var(--brand) 45%, #ff9d78);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: default;
+  opacity: var(--tagline-main);
+  filter: blur(calc((1 - var(--tagline-main)) * 14px)) drop-shadow(0 0 0.3em rgba(246, 131, 93, 0.5));
+  transform: translateY(calc((1 - var(--tagline-main)) * 28px)) scale(calc(0.94 + var(--tagline-main) * 0.06));
+}
+
+.tagline .text-link {
+  opacity: var(--tagline-link);
+}
+
 .section-title {
   --title-progress: 0;
   position: relative;
