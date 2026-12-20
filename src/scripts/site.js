@@ -262,8 +262,6 @@ if (heroVideos.length === 2 && playlist.length > 0) {
 document.querySelectorAll('[data-rotator]').forEach((rotator) => {
   const stage = rotator.querySelector('.work-rotator-stage');
   const slides = [...rotator.querySelectorAll('.work-slide')];
-  const tabs = [...rotator.querySelectorAll('.work-tab')];
-  const bar = rotator.querySelector('.work-rotator-bar-fill');
   const count = slides.length;
   if (count < 2) return;
 
@@ -279,6 +277,8 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
   let position = 0;
   let target = 0;
   let rollFrame = 0;
+  // Milliseconds the current work has been on show, not counting time on hold.
+  let shownFor = 0;
 
   const place = () => {
     slides.forEach((slide, i) => {
@@ -316,40 +316,29 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
       slide.classList.toggle('is-active', i === current);
       slide.inert = i !== current;
     });
-    tabs.forEach((tab, i) => {
-      tab.classList.toggle('is-active', i === current);
-      tab.setAttribute('aria-selected', String(i === current));
-    });
-
-    if (bar && !reduceMotion) {
-      // This work's share of the bar, e.g. the 2nd of 4 works runs from 25% to 50%.
-      bar.style.setProperty('--bar-from', String(current / count));
-      bar.style.setProperty('--bar-to', String((current + 1) / count));
-      // The flush in between makes the animation begin again for the new step.
-      bar.classList.remove('is-running');
-      void bar.offsetWidth;
-      bar.classList.add('is-running');
-    }
+    shownFor = 0;
   };
 
-  const advance = (steps) => {
-    if (!steps) return;
-    target += steps;
+  const advance = () => {
+    target += 1;
     markCurrent();
-    rollTo(ROLL_TIME + (steps - 1) * 250, easeInOut);
+    rollTo(ROLL_TIME, easeInOut);
   };
 
-  // The bar is the timer: when it has filled, the reel rolls on to the next work.
-  bar?.addEventListener('animationend', () => advance(1));
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => advance(wrap(i - target)));
-  });
+  if (!reduceMotion) {
+    const TICK = 200;
+    window.setInterval(() => {
+      if (document.hidden || rotator.matches('.is-paused, .is-waiting')) return;
+      shownFor += TICK;
+      if (shownFor >= INTERVAL) advance();
+    }, TICK);
+  }
   // Works still waiting are inert, so a click on one lands on the stage: bring the next one up.
   stage.addEventListener('click', (event) => {
-    if (event.target === stage) advance(1);
+    if (event.target === stage) advance();
   });
 
-  // Hold the current work (and freeze the bar) while someone is pointing at it or tabbing through it.
+  // Hold the current work while someone is pointing at it or tabbing through it.
   const pause = () => rotator.classList.add('is-paused');
   const resume = () => rotator.classList.remove('is-paused');
   rotator.addEventListener('pointerenter', (event) => {
@@ -363,7 +352,6 @@ document.querySelectorAll('[data-rotator]').forEach((rotator) => {
   });
   rotator.addEventListener('focusout', resume);
 
-  rotator.style.setProperty('--rotator-interval', `${INTERVAL}ms`);
   rotator.classList.add('is-reel', 'is-waiting');
   place();
   markCurrent();

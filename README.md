@@ -43,6 +43,7 @@ npm run import-videos
 title: 作品名
 event: Minecraft Cup 2026
 year: 2026
+category: National
 theme: その年の大会テーマ
 photoCaption: 記念写真の説明(例: 全国大会 東京大学にて)
 awards:
@@ -60,7 +61,7 @@ draft: false
 
 ギャラリーは `public/media/<作品>/gallery/` に画像(`01.webp`, `02.webp` …)を入れるだけで、ファイル名の順に自動で表示されます。1 枚目が大きく表示されます。
 
-`title`・`year` 以外は省略できます(`category` を書くとタイトルの上に「年 ・ カテゴリ」が小さく表示されます)。`draft: true` の間は、一覧に「準備中」のカードだけが表示され、作品ページは作られません。
+`title`・`year`・`category` 以外は省略できます。`category` は `Campus`・`Civic`・`National` のどれかで、タイトルの上に表示され、作品一覧ページの分類にも使われます。`draft: true` の間は、一覧に「準備中」のカードだけが表示され、作品ページは作られません。
 
 ## 素材の目安
 

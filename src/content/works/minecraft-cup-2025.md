@@ -3,6 +3,7 @@ title: 分散型都市
 titleLead: 人の繋がりを最優先した
 sansTitle: true
 year: 2025
+category: National
 event: Minecraft Cup 2025
 theme: レジリエンスを備えたまちづくり
 awards:

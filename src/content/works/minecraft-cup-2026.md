@@ -2,6 +2,7 @@
 title: Tokyo 2040
 sansTitle: true
 year: 2026
+category: National
 event: Minecraft Cup 2026
 theme: β世代の未来のまち
 awards:

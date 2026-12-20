@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORIES } from './lib/categories';
 
 // One Markdown file per work in src/content/works/. The file name becomes the URL:
 // src/content/works/minecraft-cup-2026.md -> /works/minecraft-cup-2026/
@@ -10,8 +11,8 @@ const works = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     year: z.number(),
-    // Shown as a small "year ・ category" line above the title; leave out to hide that line
-    category: z.string().optional(),
+    // Campus, Civic or National. Shown above the title, and groups the works on the All Works page
+    category: z.enum(CATEGORIES),
     // true sets the title in the navigation font instead of the serif title font
     sansTitle: z.boolean().default(false),
     summary: z.string().optional(),

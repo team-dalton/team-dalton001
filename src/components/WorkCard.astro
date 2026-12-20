@@ -23,7 +23,7 @@ const Tag = draft ? 'article' : 'a';
     {cover ? <img src={url(cover)} alt="" loading="lazy" /> : <span class="work-card-pending">Coming Soon</span>}
   </div>
   <div class="work-card-body">
-    {category && <span class="work-card-meta">{year} ・ {category}</span>}
+    <span class="work-card-meta">{year} ・ {category}</span>
     <h3 class:list={['work-card-title', { 'is-sans': sansTitle }]}>{title}</h3>
     {description && <p>{description}</p>}
   </div>

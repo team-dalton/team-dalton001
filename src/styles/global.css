@@ -692,6 +692,10 @@ p {
 
 /* Work cards */
 
+.work-group + .work-group {
+  margin-top: 5rem;
+}
+
 .work-grid {
   margin-top: 0.6rem;
   display: grid;
@@ -810,7 +814,7 @@ a.work-card:hover .work-card-media img {
    where the next work waits. */
 
 .work-rotator-stage {
-  --reel-peek: clamp(80px, 14svh, 150px);
+  --reel-peek: clamp(90px, 17svh, 170px);
   display: grid;
   /* Room above for the card's hover lift. */
   padding: 6px 0 var(--reel-peek);
@@ -844,74 +848,7 @@ a.work-card:hover .work-card-media img {
 }
 
 .work-slide .work-card.is-featured {
-  min-height: clamp(300px, 43svh, 480px);
-}
-
-/* Timer bar: runs from 0 to 100% across one full round of all the works. Each work moves it
-   from --bar-from to --bar-to (set in site.js); when that step ends, the next work appears. */
-.work-rotator-bar {
-  height: 2px;
-  margin-top: 1.2rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-
-.work-rotator-bar-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--brand), rgba(255, 226, 214, 0.95));
-  transform-origin: left;
-  transform: scaleX(var(--bar-from, 1));
-}
-
-.work-rotator-bar-fill.is-running {
-  animation: work-rotator-bar var(--rotator-interval, 6s) linear both;
-}
-
-.work-rotator.is-paused .work-rotator-bar-fill,
-.work-rotator.is-waiting .work-rotator-bar-fill {
-  animation-play-state: paused;
-}
-
-@keyframes work-rotator-bar {
-  from {
-    transform: scaleX(var(--bar-from, 0));
-  }
-  to {
-    transform: scaleX(var(--bar-to, 1));
-  }
-}
-
-.work-rotator-tabs {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 0.9rem;
-  margin-top: 0.2rem;
-}
-
-.work-tab {
-  padding: 0.8rem 0 0.2rem;
-  border: 0;
-  background: none;
-  color: var(--text-dim);
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  text-align: left;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.work-tab:hover {
-  color: var(--text);
-}
-
-.work-tab.is-active {
-  color: var(--brand);
+  min-height: clamp(300px, 46svh, 480px);
 }
 
 /* Work detail */
@@ -1755,11 +1692,6 @@ html:not(.js) .reveal {
 
   .principal-empty {
     display: none;
-  }
-
-  .work-rotator-tabs {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .work-card.is-featured .work-card-media {

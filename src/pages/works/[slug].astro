@@ -43,6 +43,7 @@ const description = summary ?? (event && theme ? `${event}「${theme}」出場�
 
   <header class="hero is-short" id="top">
     <div class="hero-content container">
+      <p class="eyebrow">{year} ・ {category}</p>
       {
         event ? (
           <>
@@ -52,7 +53,6 @@ const description = summary ?? (event && theme ? `${event}「${theme}」出場�
           </>
         ) : (
           <>
-            {category && <p class="eyebrow">{year} ・ {category}</p>}
             <h1 class:list={['main-title', { 'is-sans': sansTitle }]}>{title}</h1>
             {subtitle && <p class="secondary-title">{subtitle}</p>}
           </>

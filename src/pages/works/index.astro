@@ -2,10 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Backdrop from '../../components/Backdrop.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import { CATEGORIES } from '../../lib/categories';
 import { getWorks } from '../../lib/url';
 
 const works = await getWorks();
-const [featured, ...rest] = works;
+// A category appears once it has a work in it.
+const groups = CATEGORIES.map((category) => ({
+  category,
+  works: works.filter((work) => work.data.category === category),
+})).filter((group) => group.works.length > 0);
 ---
 
 <Base title="All Works" description="Team Dalton がこれまでに制作したマインクラフト作品の一覧です。">
@@ -17,10 +22,18 @@ const [featured, ...rest] = works;
 
   <main>
     <section class="section container" data-darken-end>
-      <div class="work-grid">
-        {featured && <WorkCard work={featured} featured />}
-        {rest.map((work) => <WorkCard work={work} />)}
-      </div>
+      {
+        groups.map((group) => (
+          <section class="work-group tracked-section" id={group.category.toLowerCase()}>
+            <h2 class="section-title">{group.category}</h2>
+            <div class="work-grid">
+              {group.works.map((work) => (
+                <WorkCard work={work} featured={group.works.length === 1} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
     </section>
   </main>
 </Base>

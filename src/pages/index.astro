@@ -32,21 +32,6 @@ const works = await getWorks();
             ))
           }
         </div>
-        <div class="work-rotator-bar" aria-hidden="true"><span class="work-rotator-bar-fill"></span></div>
-        <div class="work-rotator-tabs" role="tablist" aria-label="作品を切り替える">
-          {
-            works.map((work, index) => (
-              <button
-                class:list={['work-tab', { 'is-active': index === 0 }]}
-                type="button"
-                role="tab"
-                aria-selected={index === 0 ? 'true' : 'false'}
-              >
-                {work.data.title}
-              </button>
-            ))
-          }
-        </div>
       </div>
       <a class="text-link reveal" href={url('/works/')}>All Works →</a>
     </section>

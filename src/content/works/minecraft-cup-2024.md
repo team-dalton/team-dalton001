@@ -2,6 +2,7 @@
 title: Project MBC
 sansTitle: true
 year: 2024
+category: National
 event: Minecraft Cup 2024
 theme: Well Being をデザインしよう
 awards:
