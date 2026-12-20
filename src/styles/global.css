@@ -692,7 +692,8 @@ p {
 
 /* Work cards */
 
-/* All Works: each category opens with its name across a full-width picture. */
+/* All Works: each category is its name across a full-width picture; clicking it opens the list
+   of its projects (a plain <details>, so it needs no script). */
 
 .page-hero.is-compact {
   padding: 7rem 0 1.5rem;
@@ -703,7 +704,22 @@ p {
 }
 
 .work-group + .work-group {
-  margin-top: 6rem;
+  margin-top: 1.5rem;
+}
+
+/* Slides open where the browser supports it; elsewhere it simply opens. */
+.work-group {
+  interpolate-size: allow-keywords;
+}
+
+.work-group::details-content {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.5s ease, content-visibility 0.5s allow-discrete;
+}
+
+.work-group[open]::details-content {
+  height: auto;
 }
 
 .work-group-banner {
@@ -715,6 +731,17 @@ p {
   min-height: clamp(260px, 52svh, 560px);
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
+  cursor: pointer;
+  list-style: none;
+}
+
+.work-group-banner::-webkit-details-marker {
+  display: none;
+}
+
+/* Inside the edge, as the banner already touches both sides of the screen. */
+.work-group-banner:focus-visible {
+  outline-offset: -4px;
 }
 
 .work-group-banner img {
@@ -723,6 +750,11 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.work-group-banner:hover img {
+  transform: scale(1.03);
 }
 
 /* Darker behind the name, and fading into the page above and below. */
@@ -738,6 +770,79 @@ p {
 .work-group-banner .container {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* A plus that turns into a minus when the list is open. */
+.work-group-icon {
+  position: relative;
+  flex: none;
+  width: clamp(1.5rem, 3vw, 2.4rem);
+  aspect-ratio: 1;
+}
+
+.work-group-icon::before,
+.work-group-icon::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  transition: transform 0.4s ease;
+}
+
+.work-group-icon::after {
+  transform: rotate(90deg);
+}
+
+.work-group[open] .work-group-icon::after {
+  transform: rotate(0deg);
+}
+
+.work-names {
+  margin: 0;
+  padding: 0.5rem 0 3rem;
+  list-style: none;
+}
+
+.work-names li {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.work-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  color: var(--text);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.3s ease;
+}
+
+a.work-name:hover {
+  padding-left: 0.8rem;
+  color: var(--brand);
+}
+
+.work-name small {
+  flex: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.work-name.is-empty {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-dim);
 }
 
 .work-group-title {
@@ -756,13 +861,6 @@ p {
   font-weight: 700;
   letter-spacing: 0.2em;
   color: var(--text);
-}
-
-.work-grid {
-  margin-top: 0.6rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
 }
 
 .work-card {
@@ -1682,9 +1780,15 @@ html:not(.js) .reveal {
 
   .topic-modal-frame,
   .principal-photo,
+  .work-group-banner img,
   .work-card,
   .work-card-media img,
   .gallery-item img {
+    transition: none;
+  }
+
+  /* On its own: browsers without ::details-content would skip the whole list above. */
+  .work-group::details-content {
     transition: none;
   }
 }
@@ -1716,7 +1820,6 @@ html:not(.js) .reveal {
 
   .unlock-points,
   .download-grid,
-  .work-grid,
   .creator-block {
     grid-template-columns: 1fr;
   }

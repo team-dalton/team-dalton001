@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import WorkCard from '../../components/WorkCard.astro';
 import { CATEGORIES } from '../../lib/categories';
 import { getWorks, url } from '../../lib/url';
 
@@ -21,20 +20,30 @@ const groups = CATEGORIES.map((category) => ({
     <div class="work-groups container">
       {
         groups.map((group) => (
-          <section class="work-group" id={group.category.toLowerCase()}>
-            <header class="work-group-banner">
+          <details class="work-group" id={group.category.toLowerCase()}>
+            <summary class="work-group-banner">
               <img src={url(`/media/categories/${group.category.toLowerCase()}.webp`)} alt="" width="1344" height="756" />
               <div class="container">
-                <h2 class="work-group-title">{group.category}</h2>
-                {group.works.length === 0 && <p class="work-group-note">準備中</p>}
+                <div>
+                  <h2 class="work-group-title">{group.category}</h2>
+                  {group.works.length === 0 && <p class="work-group-note">準備中</p>}
+                </div>
+                <span class="work-group-icon" aria-hidden="true" />
               </div>
-            </header>
-            <div class="work-grid">
-              {group.works.map((work) => (
-                <WorkCard work={work} featured={group.works.length === 1} />
+            </summary>
+            <ul class="work-names">
+              {group.works.map(({ id, data }) => (
+                <li>
+                  {data.draft ? (
+                    <span class="work-name">{data.title}<small>準備中</small></span>
+                  ) : (
+                    <a class="work-name" href={url(`/works/${id}/`)}>{data.title}<small>{data.event ?? data.year}</small></a>
+                  )}
+                </li>
               ))}
-            </div>
-          </section>
+              {group.works.length === 0 && <li><span class="work-name is-empty">プロジェクトは準備中です。</span></li>}
+            </ul>
+          </details>
         ))
       }
     </div>
