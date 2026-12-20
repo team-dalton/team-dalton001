@@ -171,6 +171,7 @@ html.js body:has(.logo-hero:not(.is-complete)) .site-header {
 
 .top-nav-link {
   color: inherit;
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -179,57 +180,6 @@ html.js body:has(.logo-hero:not(.is-complete)) .site-header {
 .top-nav-link:focus-visible,
 .top-nav-link[aria-current="page"] {
   color: rgba(255, 255, 255, 0.92);
-}
-
-.top-nav-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.top-nav-item::after {
-  content: "";
-  position: absolute;
-  left: -0.2rem;
-  right: -0.2rem;
-  top: 100%;
-  height: 0.6rem;
-}
-
-.top-nav-dropdown {
-  display: grid;
-  gap: 0.35rem;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 0.35rem;
-  z-index: 4;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-0.35rem);
-  clip-path: inset(0 0 100% 0);
-  transition: opacity 0.25s ease, transform 0.35s ease, clip-path 0.35s ease, visibility 0s linear 0.35s;
-}
-
-.top-nav-dropdown .top-nav-link {
-  font-size: 0.72em;
-  font-weight: 700;
-  color: rgba(245, 247, 250, 0.68);
-  white-space: nowrap;
-}
-
-.top-nav-dropdown .top-nav-link:hover {
-  color: var(--brand);
-}
-
-.top-nav-item:hover .top-nav-dropdown,
-.top-nav-item:focus-within .top-nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  clip-path: inset(0 0 0 0);
-  transition: opacity 0.25s ease, transform 0.35s ease, clip-path 0.35s ease;
 }
 
 /* ---------- Hero ---------- */
@@ -1973,6 +1923,20 @@ html:not(.js) .reveal {
 }
 
 @media (max-width: 600px) {
+  /* Keeps the logo and the three links on one line on phones. */
+  .top-nav {
+    gap: 0.6rem;
+    font-size: clamp(0.74rem, 3.5vw, 0.9rem);
+  }
+
+  .top-nav-right {
+    gap: 0.8rem;
+  }
+
+  .brand img {
+    height: clamp(1.4rem, 6.8vw, 1.9rem);
+  }
+
   .principal-dialog-body {
     grid-template-columns: 1fr;
     padding-left: 0;

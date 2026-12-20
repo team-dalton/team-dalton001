@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { url, CONTACT_URL, getWorks } from '../lib/url';
+import { url, CONTACT_URL } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -20,7 +20,6 @@ const {
 const pageTitle = title ? `${title} | Team Dalton` : 'Team Dalton';
 const ogImage = Astro.site ? new URL(url(image), Astro.site).href : url(image);
 const path = Astro.url.pathname;
-const publishedWorks = (await getWorks()).filter((work) => !work.data.draft);
 
 // "© 2026" in the first year, then a range such as "© 2026–2028" (updates whenever the site is rebuilt).
 const FIRST_YEAR = 2026;
@@ -68,21 +67,9 @@ const copyrightYears = currentYear > FIRST_YEAR ? `${FIRST_YEAR}–${currentYear
           <a class="top-nav-link" href={url('/about/')} aria-current={path.includes('/about/') ? 'page' : undefined}>
             About
           </a>
-          <div class="top-nav-item">
-            <a class="top-nav-link" href={url('/works/')} aria-current={path.includes('/works/') ? 'page' : undefined}>
-              Works
-            </a>
-            <div class="top-nav-dropdown">
-              {
-                publishedWorks.map((work) => (
-                  <a class="top-nav-link" href={url(`/works/${work.id}/`)}>
-                    {work.data.title}
-                  </a>
-                ))
-              }
-              <a class="top-nav-link" href={url('/works/')}>All Works</a>
-            </div>
-          </div>
+          <a class="top-nav-link" href={url('/works/')} aria-current={path.includes('/works/') ? 'page' : undefined}>
+            All Works
+          </a>
           <a class="top-nav-link" href={CONTACT_URL} target="_blank" rel="noopener">Contact</a>
         </div>
       </nav>
