@@ -134,26 +134,31 @@ const steps = [
         }
       </ol>
 
-      <h3 class="subtitle reveal">新しい6ステップモデル</h3>
-      <ol class="steps reveal">
-        {
-          steps.map((step) => (
-            <li>
-              <h4>{step.title}</h4>
-              <p>{step.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="cycle reveal">数ヶ月に一回、この流れをくり返す</p>
-
-      <h3 class="subtitle reveal">第2回ハウス間留学 モデル図</h3>
-      <ZoomImage
-        src="/media/house-exchange/model.webp"
-        alt="第2回ハウス間留学のモデル図。準備として、運営係の選定、各スモハの参加表明、ハウスマスターとの協議を行う。その後、1. 自スモハの特徴を話し合う、2. 1ページ資料にまとめる、3. 他スモハの資料を読み比べる、4. 留学する、5. 留学からの学びを共有する、6. スモハとして解決に取り組む、の6段階を数ヶ月に一回くり返す。右上は、運営本部の6人が各ハウスの運営係とつながる体制図。"
-        width={2000}
-        height={1419}
-      />
+      <div class="model">
+        <div>
+          <h3 class="subtitle reveal">新しい6ステップモデル</h3>
+          <ol class="steps reveal">
+            {
+              steps.map((step) => (
+                <li>
+                  <h4>{step.title}</h4>
+                  <p>{step.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="cycle reveal">数ヶ月に一回、この流れをくり返す</p>
+        </div>
+        <div>
+          <h3 class="subtitle reveal">第2回ハウス間留学 モデル図</h3>
+          <ZoomImage
+            src="/media/house-exchange/model.webp"
+            alt="第2回ハウス間留学のモデル図。準備として、運営係の選定、各スモハの参加表明、ハウスマスターとの協議を行う。その後、1. 自スモハの特徴を話し合う、2. 1ページ資料にまとめる、3. 他スモハの資料を読み比べる、4. 留学する、5. 留学からの学びを共有する、6. スモハとして解決に取り組む、の6段階を数ヶ月に一回くり返す。右上は、運営本部の6人が各ハウスの運営係とつながる体制図。"
+            width={2000}
+            height={1419}
+          />
+        </div>
+      </div>
     </section>
 
     <section class="section is-tight container">
@@ -321,6 +326,14 @@ const steps = [
     font-size: 1.35rem;
   }
 
+  /* Steps on the left, diagram on the right. */
+  .model {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
   /* One line runs through the six steps and ends in the repeat sign. */
   .steps {
     margin: 0;
@@ -337,10 +350,7 @@ const steps = [
   }
 
   .steps li {
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-    padding-bottom: 1.4rem;
+    padding-bottom: 1.1rem;
     counter-increment: step;
   }
 
@@ -378,7 +388,8 @@ const steps = [
   }
 
   .steps p {
-    line-height: inherit;
+    font-size: 0.95rem;
+    line-height: 1.7;
   }
 
   .cycle {
@@ -451,13 +462,13 @@ const steps = [
       border-top: 1px solid var(--border-soft);
     }
 
-    .steps li {
+    .model {
       grid-template-columns: minmax(0, 1fr);
-      padding-bottom: 1.6rem;
+      gap: 0;
     }
 
-    .steps p {
-      line-height: 1.7;
+    .model > :last-child {
+      max-width: 32rem;
     }
 
     .preparation li {
