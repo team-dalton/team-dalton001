@@ -24,17 +24,20 @@ const principles = [
   { title: '学びを言葉にして残す', text: '留学後の振り返りを、仕組みの一部として組み込む' },
 ];
 
-const steps = [
-  { title: '自己発見', text: 'スモールハウス全員で、自分たちの特徴・強み・伸ばせる点を話し合い、1枚のスライドにまとめる' },
-  { title: 'マッチング', text: '各ハウスのスライドをもとに、課題に合った留学先と、ハウスを代表して留学するメンバーを決める' },
-  { title: '留学', text: 'ハウスの代表として一定期間訪問し、課題解決のヒントを集める' },
-  { title: '還元', text: '持ち帰った知見を、自分のハウスの課題解決に生かす' },
+// These follow the model diagram (public/media/house-exchange/model.webp).
+const preparation = [
+  { title: '運営係の選定', who: '運営本部', text: '各スモールハウスから1名、本企画の担当者を選定(4年生以下が対象)' },
+  { title: '各スモールハウスの参加表明', who: '運営係', text: '運営係が自分のハウスで企画を説明し、参加有無を確認' },
+  { title: 'ハウスマスターと協議', who: '運営本部', text: 'SH中の移動について協議し、承認を得る' },
 ];
 
-const roles = [
-  { title: '案内人', who: '各スモールハウスに1名', text: '訪れた留学生にハウスを紹介し、質問に回答' },
-  { title: '連絡係', who: '各スモールハウスに1名', text: '企画の情報をハウス全体に伝達' },
-  { title: '各ハウス代表', who: 'A・L・Nハウス', text: 'A・L・Nハウスからも代表者を募集(高等部が望ましい)' },
+const steps = [
+  { title: '特徴を話し合う', who: 'メンバー全員', text: '自分たちのスモールハウスの良い点・改善点から、共通の「解決したい問題」を決める' },
+  { title: '1ページ資料にまとめる', who: '運営係・留学者', text: '運営側のテンプレートを使って作成' },
+  { title: '他ハウスの資料を読み比べる', who: '留学者', text: '解決したい問題のヒントになるスモールハウスを見つける' },
+  { title: '留学する', who: '運営本部・運営係・留学者', text: '見つけたスモールハウスに留学し、問題を意識しながら学習する' },
+  { title: '学びを共有する', who: 'メンバー全員', text: '解決したい問題について、学んだことをスモールハウス内で共有する' },
+  { title: '解決に取り組む', who: 'メンバー全員', text: '全員が問題に対する共通の意識や情報を持った上で、解決に導く' },
 ];
 ---
 
@@ -118,17 +121,32 @@ const roles = [
         A・L・Nハウスを含む全6ハウスへの拡大を検討中。留学前の準備をより丁寧に設計した、次のモデルを予定。
       </p>
 
-      <h3 class="subtitle reveal">新しい4ステップモデル</h3>
+      <h3 class="subtitle reveal">留学前の準備</h3>
+      <ol class="preparation reveal">
+        {
+          preparation.map((item) => (
+            <li>
+              <h4>{item.title}</h4>
+              <span class="who">{item.who}</span>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h3 class="subtitle reveal">新しい6ステップモデル</h3>
       <ol class="steps reveal">
         {
           steps.map((step) => (
             <li>
               <h4>{step.title}</h4>
+              <span class="who">{step.who}</span>
               <p>{step.text}</p>
             </li>
           ))
         }
       </ol>
+      <p class="cycle reveal">数ヶ月に一回、この流れをくり返す</p>
 
       <h3 class="subtitle reveal">第2回ハウス間留学 モデル図</h3>
       <ZoomImage
@@ -137,19 +155,6 @@ const roles = [
         width={2000}
         height={1419}
       />
-
-      <h3 class="subtitle reveal">新設予定の役割</h3>
-      <ul class="roles reveal">
-        {
-          roles.map((role) => (
-            <li>
-              <h4>{role.title}</h4>
-              <span class="who">{role.who}</span>
-              <p>{role.text}</p>
-            </li>
-          ))
-        }
-      </ul>
     </section>
 
     <section class="section is-tight container">
@@ -319,7 +324,8 @@ const roles = [
 
   .steps {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2.8rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -359,33 +365,44 @@ const roles = [
     background: rgba(246, 131, 93, 0.45);
   }
 
+  .steps p {
+    margin-top: 0.4rem;
+  }
+
+  .cycle {
+    max-width: none;
+    margin-top: 2.6rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
   h4 {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.3rem;
     font-size: 1.2rem;
   }
 
   .steps p,
-  .roles p {
+  .preparation p {
     font-size: 0.95rem;
   }
 
-  .roles {
+  .preparation {
     margin: 0;
     padding: 0;
     border-top: 1px solid var(--border-soft);
     list-style: none;
   }
 
-  .roles li {
+  .preparation li {
     display: grid;
-    grid-template-columns: 10rem 13rem minmax(0, 1fr);
+    grid-template-columns: 17rem 17rem minmax(0, 1fr);
     gap: 1.5rem;
     align-items: baseline;
     padding: 1.3rem 0;
     border-bottom: 1px solid var(--border-soft);
   }
 
-  .roles h4 {
+  .preparation h4 {
     margin: 0;
   }
 
@@ -419,6 +436,7 @@ const roles = [
     /* The steps run downwards instead of across. */
     .steps {
       grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
     }
 
     .steps li {
@@ -438,7 +456,7 @@ const roles = [
       height: auto;
     }
 
-    .roles li {
+    .preparation li {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.4rem;
     }
