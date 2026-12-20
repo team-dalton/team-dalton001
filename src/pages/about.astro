@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { url, CONTACT_URL } from '../lib/url';
 
-const description =
-  'Team Daltonはドルトン東京学園中等部高等部を拠点に、身近な学校での課題から地域の課題、そして日本としての課題に向き合い、それらの解決に取り組むチームです。将来も輝ける学校・地域・日本を目指し、様々な活動を進めてまいります。';
+const about = [
+  'Team Daltonはドルトン東京学園中等部高等部を拠点に、身近な学校での課題から地域の課題、そして日本としての課題に向き合い、それらの解決に取り組むチームです。',
+  '将来も輝ける学校・地域・日本を目指し、様々な活動を進めてまいります。',
+];
 
 // The first person is shown large on the left; everyone else fills the grid on the right.
 // Only `name` is required. Until a photo is added the initials are shown, and the LinkedIn
@@ -27,20 +29,21 @@ const principals: Principal[] = [
   },
 ];
 
-// Places on the right-hand side. Unused ones show as faint empty frames on wide screens.
+// Places on the right-hand side. Unused ones show as faint empty circles on wide screens.
 const SIDE_PLACES = 4;
 const emptyPlaces = Math.max(SIDE_PLACES - (principals.length - 1), 0);
 const initials = (name: string) => name.split(' ').map((part) => part[0]).join('');
 
 // Oldest first. Add a new year at the end.
 const history = [
-  { year: 2023, events: ['東京都奨励賞', 'SuSHi Tech Tokyo 2024 開会式に小池都知事と共に参列'] },
-  { year: 2024, events: ['東京都代表', '全国大会学校賞'] },
-  { year: 2025, events: ['東京都2年連続代表', '全国大会奨励賞'] },
+  { year: 2023, events: ['第5回マインクラフトカップ 東京都奨励賞', 'SuSHi Tech Tokyo 2024 開会式に小池都知事と共に参列'] },
+  { year: 2024, events: ['第5回マインクラフトカップ 東京都代表', '同大会 全国大会学校賞'] },
+  { year: 2025, events: ['第7回マインクラフトカップ 東京都代表', '同大会 全国大会奨励賞'] },
+  { year: 2026, events: ['第8回マインクラフトカップ 東京都クリエイティブ賞', '第1回ハウス間留学実施', 'COG 世田谷区への提案'] },
 ];
 ---
 
-<Base title="About" hideBrand description={description}>
+<Base title="About" hideBrand description={about.join('')}>
   <!-- On wide screens the picture stays pinned while scrolling pulls it back into a framed card
        (see "About banner" in site.js and global.css). -->
   <header class="about-banner" id="top">
@@ -55,7 +58,7 @@ const history = [
       <p class="eyebrow section-eyebrow">About</p>
       <h1 class="section-title">Team Dalton</h1>
       <p class="lead reveal">
-        {description}
+        {about[0]}<br />{about[1]}
       </p>
     </section>
 
@@ -65,11 +68,13 @@ const history = [
         {
           principals.map((person, i) => (
             <button class:list={['principal', { 'is-lead': i === 0 }]} type="button" aria-haspopup="dialog" data-dialog={`principal-${i}`}>
-              {person.photo ? (
-                <img class="principal-photo" src={url(person.photo)} alt="" width="894" height="894" loading="lazy" />
-              ) : (
-                <span class="principal-initials" aria-hidden="true">{initials(person.name)}</span>
-              )}
+              <span class="principal-picture">
+                {person.photo ? (
+                  <img class="principal-photo" src={url(person.photo)} alt="" width="894" height="894" loading="lazy" />
+                ) : (
+                  <span class="principal-initials" aria-hidden="true">{initials(person.name)}</span>
+                )}
+              </span>
               <span class="principal-name">{person.name}</span>
             </button>
           ))
@@ -82,7 +87,7 @@ const history = [
           <dialog class="principal-dialog" id={`principal-${i}`} aria-labelledby={`principal-${i}-name`}>
             <div class="principal-dialog-body">
               <button class="principal-dialog-close" type="button" aria-label="閉じる" data-dialog-close>×</button>
-              <div class="principal-dialog-picture">
+              <div class="principal-picture">
                 {person.photo ? (
                   <img class="principal-photo" src={url(person.photo)} alt={person.name} width="894" height="894" loading="lazy" />
                 ) : (
