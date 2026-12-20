@@ -18,6 +18,13 @@ const works = await getWorks();
   </header>
 
   <main>
+    <!-- Appears gradually as the page scrolls (see "Tagline" in site.js and global.css). -->
+    <section class="section container tagline" id="about">
+      <p class="tagline-lead">将来も輝ける学校・地域・日本を目指す</p>
+      <p class="tagline-main">デザインチーム</p>
+      <a class="text-link" href={url('/about/')}>About →</a>
+    </section>
+
     <section class="section is-home-works container tracked-section" id="works">
       <h2 class="section-title">Works</h2>
       <!-- A reel: the work on show sits at the top, then slides up and away as the next one waiting
@@ -34,13 +41,6 @@ const works = await getWorks();
         </div>
       </div>
       <a class="text-link reveal" href={url('/works/')}>All Works →</a>
-    </section>
-
-    <!-- Appears gradually as the page scrolls (see "Tagline" in site.js and global.css). -->
-    <section class="section container tagline" id="about">
-      <p class="tagline-lead">将来も輝ける学校・地域・日本を目指す</p>
-      <p class="tagline-main">デザインチーム</p>
-      <a class="text-link" href={url('/about/')}>About →</a>
     </section>
   </main>
 </Base>

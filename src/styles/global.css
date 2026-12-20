@@ -491,7 +491,7 @@ footer {
   padding: 4.5rem 0;
 }
 
-/* Home: Works fills the screen straight after the logo animation. */
+/* Home: Works fills the screen. */
 .section.is-home-works {
   min-height: 100svh;
   padding: 6rem 0 4rem;
@@ -527,7 +527,7 @@ footer {
   display: grid;
   align-content: center;
   justify-items: center;
-  min-height: 80svh;
+  min-height: 100svh;
   text-align: center;
 }
 
