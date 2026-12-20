@@ -692,8 +692,70 @@ p {
 
 /* Work cards */
 
+/* All Works: each category opens with its name across a full-width picture. */
+
+.page-hero.is-compact {
+  padding: 7rem 0 1.5rem;
+}
+
+.work-groups {
+  padding-bottom: 7rem;
+}
+
 .work-group + .work-group {
-  margin-top: 5rem;
+  margin-top: 6rem;
+}
+
+.work-group-banner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  /* Reaches past the page column to both edges of the screen. */
+  width: 100vw;
+  min-height: clamp(260px, 52svh, 560px);
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.work-group-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darker behind the name, and fading into the page above and below. */
+.work-group-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, var(--bg), transparent 22%, transparent 72%, var(--bg)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.1) 75%);
+}
+
+.work-group-banner .container {
+  position: relative;
+  z-index: 1;
+}
+
+.work-group-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 14vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+.work-group-note {
+  margin-top: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text);
 }
 
 .work-grid {

@@ -1,31 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import { CATEGORIES } from '../../lib/categories';
-import { getWorks } from '../../lib/url';
+import { getWorks, url } from '../../lib/url';
 
 const works = await getWorks();
-// A category appears once it has a work in it.
+// Every category has a banner; its picture is public/media/categories/<name>.webp.
 const groups = CATEGORIES.map((category) => ({
   category,
   works: works.filter((work) => work.data.category === category),
-})).filter((group) => group.works.length > 0);
+}));
 ---
 
 <Base title="All Works" description="Team Dalton がこれまでに制作したマインクラフト作品の一覧です。">
-  <Backdrop slot="backdrop" image="/media/dalton-tokyo-04.webp" />
-
-  <header class="page-hero container" id="top">
-    <h1 class="main-title">All Works</h1>
+  <header class="page-hero is-compact container" id="top">
+    <h1 class="eyebrow section-eyebrow">All Works</h1>
   </header>
 
   <main>
-    <section class="section container" data-darken-end>
+    <div class="work-groups container">
       {
         groups.map((group) => (
-          <section class="work-group tracked-section" id={group.category.toLowerCase()}>
-            <h2 class="section-title">{group.category}</h2>
+          <section class="work-group" id={group.category.toLowerCase()}>
+            <header class="work-group-banner">
+              <img src={url(`/media/categories/${group.category.toLowerCase()}.webp`)} alt="" width="1344" height="756" />
+              <div class="container">
+                <h2 class="work-group-title">{group.category}</h2>
+                {group.works.length === 0 && <p class="work-group-note">準備中</p>}
+              </div>
+            </header>
             <div class="work-grid">
               {group.works.map((work) => (
                 <WorkCard work={work} featured={group.works.length === 1} />
@@ -34,6 +37,6 @@ const groups = CATEGORIES.map((category) => ({
           </section>
         ))
       }
-    </section>
+    </div>
   </main>
 </Base>
