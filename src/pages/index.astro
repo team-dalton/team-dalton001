@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { url, getWorks } from '../lib/url';
 
-const works = await getWorks();
+// Works still being prepared (draft) have no picture or page yet, so they stay off the reel.
+const works = (await getWorks()).filter((work) => !work.data.draft);
 ---
 
 <Base hideBrand>
