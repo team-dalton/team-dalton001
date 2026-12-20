@@ -11,10 +11,10 @@ const facts = [
 ];
 
 const process = [
-  '事前に各ハウスのリーダー会議で企画を説明しました。',
-  '各スモールハウスが課題を書き出し、全ハウスで一覧にして共有しました。',
-  'その一覧をもとに訪問先を決めました。',
-  '留学後は学びを各ハウスのリーダー会議で共有し、受け入れ先のハウスアドバイザーにもフィードバックを届けました。',
+  '各ハウスのリーダー会議で企画を事前に説明',
+  '各スモールハウスが課題を書き出し、全ハウスで一覧にして共有',
+  '一覧をもとに訪問先を決定',
+  '留学後、学びを各ハウスのリーダー会議で共有し、受け入れ先のハウスアドバイザーにもフィードバック',
 ];
 
 const principles = [
@@ -86,12 +86,12 @@ const roles = [
           ))
         }
       </dl>
-      <p class="lead reveal">第1回では、3つのビッグハウスのハウスリーダーが同じ期間にお互いのハウスを訪問しました。</p>
+      <p class="lead reveal">3つのビッグハウスのハウスリーダーが、同じ期間にお互いのハウスを訪問</p>
       <ol class="process">
         {process.map((item) => <li class="reveal">{item}</li>)}
       </ol>
       <p class="outcome reveal">
-        これにより、これまでなかった<strong>「ハウス間の横の学びの回路」</strong>が初めて形になりました。
+        これまでなかった<strong>「ハウス間の横の学びの回路」</strong>が初めて形に
       </p>
     </section>
 
@@ -238,6 +238,7 @@ const roles = [
   .process li {
     position: relative;
     line-height: 1.8;
+    word-break: auto-phrase;
   }
 
   .process li + li {
