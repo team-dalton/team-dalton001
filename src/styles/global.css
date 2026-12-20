@@ -2007,3 +2007,9 @@ html:not(.js) .reveal {
     padding: 1.5rem;
   }
 }
+
+/* Work titles on the home cards break at a space rather than inside a Japanese word. */
+.work-slide h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

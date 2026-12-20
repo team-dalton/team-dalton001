@@ -1,0 +1,635 @@
+---
+import Base from '../../layouts/Base.astro';
+import Backdrop from '../../components/Backdrop.astro';
+import ZoomImage from '../../components/ZoomImage.astro';
+import { url } from '../../lib/url';
+
+const media = '/media/challenge-open-governance';
+
+const survey = [
+  { label: '参加したい', value: 66.3, count: '114人／172人' },
+  { label: '参加したことがある', value: 20.1, count: '28人／139人' },
+];
+
+const steps = [
+  { title: '集まる', text: '児童館や公園など、親子が日頃から立ち寄る場所に集合' },
+  { title: '歩いて撮る', text: '周辺の商店街や住宅地を歩き、「いいな」「あったらいいな」と思った場所を撮影' },
+  { title: '共有・語り合う', text: '写真を囲んで対話。同じメンバーで何度かくり返す' },
+  { title: '一冊にする', text: '写真と対話の記録を「まちの写真マガジン」として発行' },
+];
+
+const features = [
+  { title: '親子が始点', text: '子ども同士が仲良くなることで、親同士のつながりも自然に生まれる' },
+  { title: '役割でグループ分け', text: '国籍ではなく「子ども・父・母」などの役割でグループを分ける' },
+  { title: '写真という共通言語', text: '言葉の壁を越えて、一人ひとりのまちの見方を引き出す' },
+  { title: '声が形に残る', text: 'マガジンとして発信し、参加者の視点をまちに届ける' },
+  { title: '参加者が運営者に', text: '賛同した親は次回から共同運営に加わり、活動を区全体へ広げる' },
+];
+
+const roadmap = [
+  { when: '〜12月', title: '声を聴く', text: '外国人住民、地域団体、専門家へのヒアリングと会場候補の調査' },
+  { when: '年明け', title: '参加の入口をつくる', text: '協力先・会場の決定、安全ルールの整備、参加者募集' },
+  { when: '1〜2月', title: 'まち歩きを試す', text: '初回の試行(8〜12世帯程度を想定)' },
+  { when: '初年度〜', title: 'つながりを育てる', text: 'マガジン1〜3号の発行を目指す' },
+];
+
+// The proposal here is a web copy: the Facebook screenshot on page 4 is left out to protect the
+// people in it. Do not replace it with the original file.
+const downloads = [
+  { title: 'アイデア提案書', file: '/downloads/cog2026-proposal.pdf', cover: `${media}/proposal-cover.webp`, size: 'PDF・7ページ・1.9 MB' },
+  { title: 'チラシ', file: '/downloads/cog2026-flyer.pdf', cover: `${media}/flyer-cover.webp`, size: 'PDF・1ページ・2.6 MB' },
+];
+---
+
+<Base
+  title="Challenge!! オープンガバナンス"
+  description="チャレンジ!!オープンガバナンス(COG)2026で、Team Daltonが世田谷区に提案した「まちの写真マガジンを作る会」。"
+  image="/media/categories/civic.webp"
+>
+  <Backdrop slot="backdrop" image="/media/categories/civic.webp" />
+
+  <header class="hero is-short" id="top">
+    <div class="hero-content container">
+      <p class="eyebrow">2026 ・ Civic</p>
+      <h1 class="main-title is-sans is-work-name">Challenge!! オープンガバナンス</h1>
+      <p class="secondary-title">世田谷区への提案「まちの写真マガジンを作る会」</p>
+    </div>
+  </header>
+
+  <main data-darken-end>
+    <section class="section is-tight container">
+      <p class="intro reveal">
+        Team Daltonは、チャレンジ!!オープンガバナンス(COG)2026に参加しています。世田谷区が示した課題「交流から参画へ、多文化共生の挑戦」に対して、アイデアを提案しました。
+      </p>
+    </section>
+
+    <section class="section is-tight container tracked-section split" id="background">
+      <div>
+        <h2 class="section-title">背景</h2>
+        <div class="prose reveal">
+          <p>
+            世田谷区には約3万人の外国人住民が暮らしています。区はこれまで、日本語教室や交流イベントなどで多文化共生を進めてきました。次の段階として求められているのは、外国人住民が地域活動に継続して関わることです。
+          </p>
+          <p>
+            区の調査では、外国人区民の66.3%が地域イベントに「参加したい」と答えています。一方で、実際に参加したことがある人は20.1%でした。この差を埋める新しい入口が必要だと、私たちは考えました。
+          </p>
+        </div>
+      </div>
+      <figure class="survey reveal">
+        <p class="survey-title">地域イベントへの参加</p>
+        {
+          survey.map((item, i) => (
+            <div class:list={['bar', { 'is-low': i === 1 }]} style={`--value: ${item.value}%`}>
+              <span class="bar-label">{item.label}</span>
+              <span class="bar-value">
+                {item.value}
+                <small>%</small>
+              </span>
+              <span class="bar-track" aria-hidden="true" />
+              <span class="bar-count">{item.count}</span>
+            </div>
+          ))
+        }
+        <figcaption>出典：世田谷区「世田谷区における外国人区民の意識・実態調査」(令和4年度)</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container tracked-section" id="vision">
+      <h2 class="section-title">私たちが目指す共生社会</h2>
+      <p class="vision reveal">
+        国籍に関係なく、誰もが「住民」として、<strong>遠慮せずに意見を言い合えるまち</strong>
+      </p>
+      <p class="vision-note reveal">
+        そのためには、地域活動を「外国人と日本人の交流会」としてではなく、全員が同じ目線で、自然に参加できる場として設計することが大切だと考えています。
+      </p>
+    </section>
+
+    <section class="section container tracked-section" id="idea">
+      <h2 class="section-title">まちの写真マガジンを作る会</h2>
+      <div class="split">
+        <div class="prose reveal">
+          <p>
+            国籍を問わない親子が一緒にまちを歩きます。「いいな」「あったらいいな」と思った場所を写真に撮り、その写真を囲んで語り合います。
+          </p>
+          <p>同じメンバーで何度か繰り返し、写真と対話の記録を「まちの写真マガジン」として発行します。</p>
+        </div>
+        <figure class="magazine reveal">
+          <img
+            src={url(`${media}/magazine.webp`)}
+            alt="開いた写真マガジンの完成イメージ。公園のブランコやベンチ、商店街の写真に、子ども・父・母のひとことが添えられている。"
+            width="1228"
+            height="1133"
+            loading="lazy"
+          />
+          <figcaption>完成イメージ(AI生成)</figcaption>
+        </figure>
+      </div>
+
+      <div class="split is-top">
+        <div>
+          <h3 class="subtitle reveal">活動の流れ</h3>
+          <ol class="steps reveal">
+            {
+              steps.map((step) => (
+                <li>
+                  <h4>{step.title}</h4>
+                  <p>{step.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div>
+          <h3 class="subtitle reveal">活動サイクル図</h3>
+          <div class="diagram">
+            <ZoomImage
+              src={`${media}/cycle.webp`}
+              alt="まちの写真マガジンを作る会の活動サイクル図。0. 募集のあと、1. 集合、2. チーム分け、3. まち歩き、4. 共有をくり返し、マガジンを作成する。活動に賛同した親は、次回から運営側として携わる。"
+              width={1610}
+              height={1834}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-tight container tracked-section" id="features">
+      <h2 class="section-title">5つの特徴</h2>
+      <ul class="rows reveal">
+        {
+          features.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section is-tight container tracked-section" id="team">
+      <h2 class="section-title">体制</h2>
+      <p class="lead reveal">
+        企画・進行・マガジン編集はTeam Daltonが担います。クロッシングせたがや、児童館などの地域拠点、区内の商店街との連携を目指しています。都市研究の専門家からも助言をいただきながら、アイデアを形にしてきました。
+      </p>
+    </section>
+
+    <section class="section is-tight container tracked-section" id="roadmap">
+      <h2 class="section-title">ロードマップ</h2>
+      <ol class="roadmap reveal">
+        {
+          roadmap.map((item) => (
+            <li>
+              <span class="when">{item.when}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="section container tracked-section" id="downloads">
+      <h2 class="section-title">資料</h2>
+      <div class="documents reveal">
+        {
+          downloads.map((item) => (
+            <a class="document" href={url(item.file)} download>
+              <img src={url(item.cover)} alt="" loading="lazy" />
+              <span>
+                <strong>{item.title}をダウンロード</strong>
+                <small>{item.size}</small>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section is-tight container">
+      <a class="text-link" href={url('/works/')}>← All Works</a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* The serif font's numerals sit unevenly among Japanese characters. */
+  .section-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  /* Break the title at its space, not inside オープンガバナンス. */
+  .main-title {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  h2,
+  h3,
+  h4,
+  .secondary-title,
+  .rows p,
+  .steps p,
+  .roadmap p {
+    word-break: auto-phrase;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-soft);
+  }
+
+  .intro {
+    max-width: 46rem;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .split.is-top {
+    align-items: start;
+  }
+
+  .subtitle {
+    margin: 4rem 0 1.8rem;
+    font-size: 1.35rem;
+  }
+
+  /* Survey: the gap between wanting to join and having joined */
+
+  .survey-title {
+    margin-bottom: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+
+  .bar + .bar {
+    margin-top: 1.8rem;
+  }
+
+  .bar-label {
+    font-weight: 700;
+  }
+
+  .bar-value {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--brand);
+  }
+
+  .bar-value small {
+    margin-left: -0.15em;
+    font-size: 0.5em;
+  }
+
+  .bar-track {
+    grid-column: 1 / -1;
+    height: 0.7rem;
+    margin-top: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .bar-track::before {
+    content: "";
+    display: block;
+    width: var(--value);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  }
+
+  .survey.is-visible .bar-track::before,
+  :global(html:not(.js)) .bar-track::before {
+    transform: none;
+  }
+
+  .bar.is-low .bar-value {
+    color: var(--text);
+  }
+
+  .bar.is-low .bar-track::before {
+    background: #c9ccd1;
+  }
+
+  .bar-count {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+
+  /* Vision */
+
+  .vision {
+    max-width: none;
+    margin-top: 1rem;
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
+    word-break: auto-phrase;
+  }
+
+  .vision strong {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: clamp(1.7rem, 4.6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--brand);
+  }
+
+  .vision-note {
+    max-width: 42rem;
+    margin: 2.4rem auto 0;
+  }
+
+  /* Idea */
+
+  .magazine img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Covers the rounded corners already in the picture. */
+    border-radius: 7% / 7.6%;
+  }
+
+  .magazine figcaption {
+    text-align: center;
+  }
+
+  .diagram {
+    max-width: 26rem;
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    position: relative;
+    padding: 0 0 2.2rem 3.8rem;
+    counter-increment: step;
+  }
+
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    box-sizing: border-box;
+    border: 2px solid var(--brand);
+    border-radius: 50%;
+    background: #2a1510;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.4rem;
+    bottom: 0;
+    left: 1.15rem;
+    width: 2px;
+    background: rgba(246, 131, 93, 0.45);
+  }
+
+  .steps h4 {
+    margin: 0 0 0.3rem;
+    font-size: 1.2rem;
+    line-height: 2.4rem;
+  }
+
+  /* Features */
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-soft);
+    list-style: none;
+  }
+
+  .rows li {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .rows h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  /* Roadmap */
+
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .roadmap li {
+    position: relative;
+    padding: 2rem 1.8rem 0 0;
+  }
+
+  .roadmap li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 0.9rem;
+    height: 0.9rem;
+    box-sizing: border-box;
+    border: 2px solid var(--brand);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .roadmap li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(0.45rem - 1px);
+    left: 0.9rem;
+    right: 0;
+    height: 2px;
+    background: rgba(246, 131, 93, 0.45);
+  }
+
+  .when {
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .roadmap h3 {
+    margin: 0.3rem 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .roadmap p {
+    font-size: 0.95rem;
+  }
+
+  /* Documents */
+
+  .documents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+
+  .document {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.6rem;
+    align-items: center;
+    padding: 1.2rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.24s ease, background 0.24s ease;
+  }
+
+  .document:hover,
+  .document:focus-visible {
+    border-color: var(--brand);
+    background: rgba(246, 131, 93, 0.08);
+  }
+
+  .document img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.35;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 6px;
+  }
+
+  .document strong {
+    display: block;
+    font-size: 1.15rem;
+    word-break: auto-phrase;
+  }
+
+  .document small {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+
+  @media (max-width: 900px) {
+    .split,
+    .documents {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split {
+      gap: 2.5rem;
+    }
+
+    .split.is-top {
+      gap: 0;
+    }
+
+    .magazine {
+      max-width: 30rem;
+    }
+
+    .rows li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+    }
+
+    /* The roadmap runs downwards instead of across. */
+    .roadmap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .roadmap li {
+      padding: 0 0 2rem 2.4rem;
+    }
+
+    .roadmap li:last-child {
+      padding-bottom: 0;
+    }
+
+    .roadmap li::before {
+      top: 0.4rem;
+    }
+
+    .roadmap li:not(:last-child)::after {
+      top: 1.3rem;
+      bottom: -0.4rem;
+      left: calc(0.45rem - 1px);
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .document {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar-track::before {
+      transition: none;
+    }
+  }
+</style>
