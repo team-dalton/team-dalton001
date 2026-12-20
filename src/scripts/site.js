@@ -708,6 +708,24 @@ if (topicModal && pointChips.length) {
   });
 }
 
+/* ---------- Principal details (About page) ---------- */
+
+// <dialog> handles Escape, keeping focus inside, and returning focus to the picture by itself.
+document.querySelectorAll('[data-dialog]').forEach((trigger) => {
+  const dialog = document.getElementById(trigger.dataset.dialog);
+  if (!dialog) return;
+
+  trigger.addEventListener('click', () => {
+    dialog.showModal();
+    document.body.classList.add('modal-open');
+  });
+  dialog.addEventListener('click', (event) => {
+    // The dialog has no padding, so a click on the element itself is a click outside the box.
+    if (event.target === dialog || event.target.closest('[data-dialog-close]')) dialog.close();
+  });
+  dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+});
+
 /* ---------- Gallery lightbox ---------- */
 
 const lightbox = document.querySelector('#lightbox');

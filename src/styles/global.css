@@ -698,8 +698,7 @@ p {
 
 .card,
 .download-card,
-.creator-block,
-.leader-card {
+.creator-block {
   border: 1px solid var(--border-soft);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
   border-radius: 18px;
@@ -1409,54 +1408,160 @@ body.modal-open {
   justify-content: center;
 }
 
-.leader-card {
+.principals {
   display: grid;
-  justify-items: center;
-  gap: 1.4rem;
-  max-width: 760px;
-  margin-inline: auto;
-  padding: 2.4rem 2rem;
-  text-align: center;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 0.6rem;
 }
 
-.leader-photo {
-  width: clamp(110px, 16vw, 160px);
-  height: auto;
+.principal,
+.principal-empty {
   aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  border-radius: 18px;
 }
 
-.leader-body {
+.principal {
+  position: relative;
   display: grid;
-  justify-items: center;
-  gap: 0.8rem;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.24s ease;
 }
 
-.leader-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
+/* The first person: as tall as two rows of the others. */
+.principal.is-lead {
+  grid-column: span 2;
+  grid-row: span 2;
 }
 
-.leader-name {
-  margin: 0;
+.principal:hover,
+.principal:focus-visible {
+  border-color: var(--brand);
+}
+
+.principal-empty {
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.principal-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.principal:hover .principal-photo {
+  transform: scale(1.03);
+}
+
+.principal-initials {
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  color: rgba(245, 247, 250, 0.94);
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.26);
 }
 
-.leader-link {
+.principal-name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.6rem 0.8rem 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.principal.is-lead .principal-name {
+  padding: 5rem 1.4rem 1.6rem;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.principal-dialog {
+  width: min(760px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg-soft);
+  color: var(--text);
+  text-align: left;
+}
+
+.principal-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.principal-dialog-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.principal-dialog-picture {
+  display: grid;
+  place-items: end center;
+  min-height: 320px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+}
+
+.principal-dialog-picture .principal-photo {
+  height: auto;
+}
+
+.principal-dialog-picture .principal-initials {
+  place-self: center;
+}
+
+.principal-dialog-text {
+  align-self: center;
+  padding: 3rem 2rem 2rem;
+}
+
+.principal-dialog-text h3 {
+  font-size: 1.5rem;
+}
+
+.principal-linkedin {
   display: inline-flex;
-  color: var(--text-dim);
-  transition: color 0.2s ease;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.24s ease, border-color 0.24s ease;
 }
 
-.leader-link:hover {
+.principal-linkedin:hover {
+  border-color: var(--brand);
   color: var(--brand);
+}
+
+.principal-dialog-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .award-list {
@@ -1651,6 +1756,7 @@ html:not(.js) .reveal {
   }
 
   .topic-modal-frame,
+  .principal-photo,
   .work-card,
   .work-card-media img,
   .gallery-item img {
@@ -1717,9 +1823,12 @@ html:not(.js) .reveal {
     gap: 0;
   }
 
-  .leader-card {
-    gap: 1.2rem;
-    padding: 1.5rem;
+  .principals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principal-empty {
+    display: none;
   }
 
   .work-rotator-tabs {
@@ -1770,5 +1879,19 @@ html:not(.js) .reveal {
 
   .logo-video {
     --logo-scale: 1.5;
+  }
+}
+
+@media (max-width: 600px) {
+  .principal-dialog-body {
+    grid-template-columns: 1fr;
+  }
+
+  .principal-dialog-picture {
+    min-height: 220px;
+  }
+
+  .principal-dialog-text {
+    padding: 1.5rem;
   }
 }
