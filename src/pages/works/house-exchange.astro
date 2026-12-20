@@ -46,7 +46,7 @@ const steps = [
   description="Team Daltonは、ハウスの枠を越えて運営の知見を共有する取り組み「ハウス間留学」を進めています。"
   image="/media/house-exchange/poster.jpg"
 >
-  <Backdrop slot="backdrop" image="/media/categories/campus.webp" />
+  <Backdrop slot="backdrop" image="/media/house-exchange/background.webp" />
 
   <header class="hero is-short" id="top">
     <div class="hero-content container">
@@ -168,6 +168,15 @@ const steps = [
 </Base>
 
 <style>
+  /* This background is dark already, so show its colours with less dimming than on other pages. */
+  :global(.video-stage .backdrop-image) {
+    filter: brightness(0.85);
+  }
+
+  :global(.video-stage .video-vignette) {
+    background: linear-gradient(130deg, rgba(9, 11, 15, 0.5) 15%, rgba(9, 11, 15, 0.1) 60%);
+  }
+
   /* The serif font's numerals sit unevenly among Japanese characters (第1回). */
   .section-title {
     font-family: var(--font-sans);
