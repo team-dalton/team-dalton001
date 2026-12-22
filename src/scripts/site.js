@@ -498,7 +498,7 @@ if (topicModal && pointChips.length) {
 let isGliding = false;
 
 const glidePicture = (from, to, change) => {
-  const canGlide = document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canGlide = from && to && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!canGlide || isGliding) {
     change();
     return;

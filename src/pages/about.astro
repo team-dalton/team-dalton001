@@ -62,23 +62,24 @@ const history = [
   </header>
 
   <main>
-    <section class="section is-after-banner container tracked-section is-centered" id="team">
+    <section class="section is-after-banner container tracked-section is-centered" id="about">
       <h1 class="section-title">About</h1>
       <p class="lead reveal">
         {about[0]}<br />{about[1]}
       </p>
     </section>
 
-    {groups.map(({ rank, title }) => (
-    <section class="section is-tight container tracked-section is-centered" id={title.toLowerCase()}>
-      <details class="rank-group">
-      <summary><h2 class="section-title">{title}</h2><span class="rank-count">{profiles.filter((person) => person.rank === rank).length}</span></summary>
-      {rank === 'Member' ? (
+    <section class="section is-tight container tracked-section is-centered" id="team">
+      <h2 class="section-title">The Team</h2>
+      {groups.map(({ rank, title }) => (
+    <div class="team-group" id={title.toLowerCase()}>
+      <h3 class="team-role-title">{title}</h3>
+      {rank !== 'Principal' ? (
         <ul class="member-list">
           {profiles.filter((person) => person.rank === rank).map((person) => (
             <li>
               <span class="member-name">{person.name}</span>
-              <span class="member-projects">{person.projects.map((project) => projectNames[project]).join(' · ')}</span>
+              <span class="member-projects">{rank === 'Advisor' ? person.bio : person.projects.map((project) => projectNames[project]).join(' · ')}</span>
             </li>
           ))}
         </ul>
@@ -86,15 +87,8 @@ const history = [
       <>
       <div class="principals">
         {
-          profiles.filter((person) => person.rank === rank).map((person, i) => (
-            <button class:list={['principal', { 'is-lead': rank === 'Principal' && i === 0 }]} type="button" aria-haspopup="dialog" data-dialog={`profile-${person.name.replaceAll(' ', '-')}`}>
-              <span class="principal-picture">
-                {person.photo ? (
-                  <img class="principal-photo" src={url(person.photo)} alt="" width="894" height="894" loading="lazy" />
-                ) : (
-                  <span class="principal-initials" aria-hidden="true">{initials(person.name)}</span>
-                )}
-              </span>
+          profiles.filter((person) => person.rank === rank).map((person) => (
+            <button class="principal-name-trigger" type="button" aria-haspopup="dialog" data-dialog={`profile-${person.name.replaceAll(' ', '-')}`}>
               <span class="principal-name">{person.name}</span>
             </button>
           ))
@@ -138,9 +132,9 @@ const history = [
       }
       </>
       )}
-      </details>
-    </section>
+    </div>
     ))}
+    </section>
 
     <section class="section is-tight container tracked-section history" id="awards">
       <div>

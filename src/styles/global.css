@@ -1491,8 +1491,14 @@ body.modal-open {
   }
 }
 
-.rank-group > summary .section-title {
+.team-group {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.team-role-title {
   margin: 0;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
 }
 
 .rank-group > summary::after {
@@ -1522,6 +1528,27 @@ body.modal-open {
   text-align: left;
 }
 
+#members .principals.member-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  max-width: none;
+}
+
+.principal.is-text-profile {
+  justify-items: start;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  text-align: left;
+}
+
+.principal.is-text-profile:hover .principal-name,
+.principal.is-text-profile:focus-visible .principal-name {
+  color: var(--brand);
+}
+
 .member-list li {
   display: grid;
   gap: 0.3rem;
@@ -1534,7 +1561,8 @@ body.modal-open {
 }
 
 @media (max-width: 600px) {
-  .member-list {
+  .member-list,
+  #members .principals.member-list {
     grid-template-columns: 1fr;
   }
 }
@@ -1603,6 +1631,22 @@ body.modal-open {
 
 #principals .principal {
   width: min(42%, 260px);
+}
+
+.principal-name-trigger {
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.principal-name-trigger:hover,
+.principal-name-trigger:focus-visible {
+  color: var(--brand);
+  border-color: var(--brand);
 }
 
 /* The round frame. */
@@ -1674,6 +1718,17 @@ body.modal-open {
    and the box, the box fades and grows around it, and the text rises in line by line. */
 .principal-dialog[open] {
   view-transition-name: principal-dialog;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .principal-dialog[open] {
+    animation: principal-dialog-appear 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes principal-dialog-appear {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 ::view-transition-group(principal-picture) {

@@ -21,9 +21,9 @@ interface TeamProfile {
 export const team: TeamProfile[] = [
   { rank: 'Principal', name: 'Taichi Sudoh', projects: [1,2,3,4,5,6] },
   { rank: 'Principal', name: 'Masashi Kuratani', projects: [1,3,5,6] },
-  { rank: 'Advisor', name: 'Christian Dimmer', projects: [3] },
-  { rank: 'Advisor', name: 'Alejandro Pineda', projects: [3] },
-  { rank: 'Advisor', name: 'Haruna Sakai', projects: [1,4,5,6] },
+  { rank: 'Advisor', name: 'Christian Dimmer', projects: [3], bio: '早稲田大学国際教養学部 准教授' },
+  { rank: 'Advisor', name: 'Alejandro Pineda', projects: [3], bio: '慶應義塾大学 空間・環境デザイン工学専修 研究員' },
+  { rank: 'Advisor', name: 'Haruna Sakai', projects: [1,4,5,6], bio: 'ドルトン東京学園 教諭' },
   { rank: 'Member', name: 'Masatoshi Irie', projects: [2] },
   { rank: 'Member', name: 'Kotaro Fukutake', projects: [2] },
   { rank: 'Member', name: 'Osuke Tsuji', projects: [2] },
