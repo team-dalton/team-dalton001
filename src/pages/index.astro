@@ -39,7 +39,7 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
           root.classList.remove('is-intro', 'is-intro-fading');
         };
         overlay.addEventListener('transitionend', finish, { once: true });
-        setTimeout(finish, 1000);
+        setTimeout(finish, 2200);
       };
       ['ended', 'error'].forEach(function (type) {
         video.addEventListener(type, done);
