@@ -1,0 +1,28 @@
+---
+// A work as a picture with its title below. The All Works page folds the picture away while its band is closed.
+import { getWorks, pictureName, sized, url } from '../lib/url';
+
+interface Props {
+  work: Awaited<ReturnType<typeof getWorks>>[number];
+  sizes?: string;
+}
+
+const { work: { id, data }, sizes = '(max-width: 640px) 100vw, 50vw' } = Astro.props;
+const Tag = data.draft ? 'div' : 'a';
+---
+
+<Tag class="tile" href={data.draft ? undefined : url(`/works/${id}/`)}>
+  {
+    data.cover && (
+      <span class="tile-fold">
+        <span class="tile-picture">
+          <img {...sized(data.cover, sizes)} alt="" loading="lazy" style={pictureName(id)} />
+        </span>
+      </span>
+    )
+  }
+  <span class="tile-text">
+    <strong>{data.title}</strong>
+    <small>{data.draft ? '準備中' : (data.event ?? data.year)}</small>
+  </span>
+</Tag>

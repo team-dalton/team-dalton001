@@ -11,15 +11,16 @@ const works = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(),
     year: z.number(),
-    // Campus, Civic or National. Shown above the title, and groups the works on the All Works page
+    // Campus, Civic or National. Groups the works on the All Works page
     category: z.enum(CATEGORIES),
-    // true sets the title in the navigation font instead of the serif title font
-    sansTitle: z.boolean().default(false),
     summary: z.string().optional(),
     // Paths are relative to public/, e.g. "/media/minecraft-cup-2026/cover.webp"
-    // cover and video can be left out: public/media/<file name>/poster.jpg and main.mp4
+    // cover is the picture in the lists and at the top of the work's page. cover and video can be
+    // left out: public/media/<file name>/poster.jpg and main.mp4
     // (created by `npm run import-videos`) are picked up automatically.
     cover: z.string().optional(),
+    // 3:1 version of a cover made of text, which cannot be cropped to fit a wide screen
+    coverWide: z.string().optional(),
     video: z.string().optional(),
     gallery: z.array(z.string()).default([]),
     // Competition entries: the competition (e.g. "Minecraft Cup 2025"), its theme that year, and awards received.

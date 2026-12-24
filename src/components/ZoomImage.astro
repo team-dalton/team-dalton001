@@ -1,7 +1,7 @@
 ---
 // A picture that opens full screen, where it can be zoomed and moved around.
 // Zoom: buttons, click/tap, mouse wheel, pinch, or the + - 0 keys. Move: drag or arrow keys.
-import { url } from '../lib/url';
+import { sized, url } from '../lib/url';
 
 interface Props {
   src: string;
@@ -13,11 +13,11 @@ interface Props {
 const { src, alt, width, height } = Astro.props;
 ---
 
-<div class="zoom-image reveal">
-  <button class="zoom-open" type="button" aria-haspopup="dialog">
-    <img src={url(src)} alt={alt} width={width} height={height} loading="lazy" />
-    <span class="zoom-hint">クリックで拡大</span>
-  </button>
+<div class="zoom-image">
+  <a class="zoom-open" href={url(src)}>
+    <img {...sized(src, '(max-width: 640px) 100vw, 45vw')} alt={alt} width={width} height={height} loading="lazy" />
+    <span class="zoom-hint">拡大する</span>
+  </a>
 
   <dialog class="zoom-dialog" aria-label="拡大図">
     <div class="zoom-stage">
@@ -70,7 +70,9 @@ const { src, alt, width, height } = Astro.props;
       apply(smooth);
     };
 
-    root.querySelector('.zoom-open')!.addEventListener('click', () => {
+    root.querySelector('.zoom-open')!.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
       dialog.showModal();
       document.body.classList.add('modal-open');
       scale = 1;
@@ -167,7 +169,6 @@ const { src, alt, width, height } = Astro.props;
     width: 100%;
     padding: clamp(0.6rem, 2vw, 1.6rem);
     border: 0;
-    border-radius: 20px;
     background: #fff;
     cursor: zoom-in;
   }
@@ -188,11 +189,10 @@ const { src, alt, width, height } = Astro.props;
     width: fit-content;
     margin: 0.8rem 0 0 auto;
     padding: 0.4rem 0.9rem;
-    border-radius: 999px;
     background: rgba(10, 11, 14, 0.82);
     color: #fff;
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 700;
     transition: background 0.2s ease;
   }
@@ -247,7 +247,6 @@ const { src, alt, width, height } = Astro.props;
     height: auto;
     max-width: 94vw;
     max-height: calc(100dvh - 9rem);
-    border-radius: 6px;
     background: #fff;
   }
 
@@ -261,7 +260,6 @@ const { src, alt, width, height } = Astro.props;
     bottom: 1.2rem;
     display: flex;
     border: 1px solid var(--border);
-    border-radius: 999px;
     background: #14161a;
     transform: translateX(-50%);
   }
@@ -272,7 +270,6 @@ const { src, alt, width, height } = Astro.props;
     height: 2.9rem;
     padding: 0;
     border: 0;
-    border-radius: 999px;
     background: none;
     color: #fff;
     font-family: var(--font-sans);

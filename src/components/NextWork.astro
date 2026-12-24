@@ -1,0 +1,28 @@
+---
+import { getWorks, pictureName, sized, url } from '../lib/url';
+
+const { id } = Astro.props as { id: string };
+const works = (await getWorks()).filter((work) => !work.data.draft);
+const next = works[(works.findIndex((work) => work.id === id) + 1) % works.length];
+---
+
+{
+  next.id !== id && (
+    <nav class="next-work" aria-label="次のプロジェクト">
+      <a href={url(`/works/${next.id}/`)}>
+        <span class="next-work-text">
+          <small>次のプロジェクト</small>
+          <strong>{next.data.title}</strong>
+        </span>
+        {
+          next.data.cover && (
+            <picture class:list={{ 'wide-cover': next.data.coverWide }}>
+              {next.data.coverWide && <source media="(min-width: 641px)" srcset={url(next.data.coverWide)} />}
+              <img {...sized(next.data.cover)} alt="" loading="lazy" style={pictureName(next.id)} />
+            </picture>
+          )
+        }
+      </a>
+    </nav>
+  )
+}

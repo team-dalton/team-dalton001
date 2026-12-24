@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
 import Gallery from '../../components/Gallery.astro';
-import { url } from '../../lib/url';
+import NextWork from '../../components/NextWork.astro';
+import WorkHero from '../../components/WorkHero.astro';
+import { sized, url } from '../../lib/url';
 
 const topics = [
   {
@@ -54,84 +55,74 @@ const downloads = [
 <Base
   title="Dalton Tokyo in Minecraft"
   description="ドルトン東京学園の校舎をマインクラフト上に再現。いつでも、どこからでも校舎を探検できるワールドを一般公開しています。"
-  image="/media/dalton-tokyo-04.webp"
+  image="/media/dalton-tokyo-08.webp"
   minecraft
 >
-  <Backdrop
-    slot="backdrop"
+  <WorkHero
+    id="dalton-tokyo"
+    subtitle="Junior & Senior High School"
     image="/media/hero-poster.jpg"
     videos={['/media/hero-1.mp4', '/media/hero-2.mp4', '/media/hero-3.mp4', '/media/hero-4.mp4']}
-  />
-
-  <header class="hero" id="top">
-    <div class="hero-content container">
-      <p class="eyebrow">Campus</p>
-      <h1 class="main-title">Dalton Tokyo in&nbsp;Minecraft</h1>
-      <p class="secondary-title">Junior &amp; Senior High School</p>
-      <div class="hero-actions">
-        <a href="#access" class="cta is-primary">Download the World</a>
-      </div>
-    </div>
-  </header>
+  >
+    <a href="#access" class="cta">ワールドをダウンロード</a>
+  </WorkHero>
 
   <main>
-    <section class="section container tracked-section" id="about">
-      <h2 class="section-title">Why Minecraft?</h2>
-      <p class="lead reveal">
+    <section class="section container work-about" id="about">
+      <h2 class="section-title">なぜマインクラフトか</h2>
+      <p class="lead">
         ドルトン東京学園は、毎年複数回学校説明会を実施し、施設公開等をしてきました。しかし、近年は様々な事情で来校できず、オンライン上の写真のみを参考に本校の雰囲気を掴まざるを得ない状況の方が増加傾向にあります。その問題を解決するために作られたのがMinecraft上のドルトン東京学園。いつでも、どこからでも校舎の探検を可能にしました。
       </p>
     </section>
 
-    <section class="section is-tight container tracked-section" id="video">
+    <section class="full-bleed" id="video">
       <video
-        class="work-video reveal"
+        class="work-video"
         src={url('/media/dalton-tokyo/main.mp4')}
         poster={url('/media/dalton-tokyo/poster.jpg')}
         controls
         playsinline
         preload="metadata"></video>
-      <p class="video-note reveal">
+      <p class="video-note container">
         ※ 映像内では「ダウンロードは、ドルトン東京学園ホームページから。」と案内していますが、ワールドは学校のホームページではなく、<a
           href="#access">このページ</a
         >からダウンロードできます。
       </p>
     </section>
 
-    <section class="section container tracked-section" id="explore" data-darken-end>
-      <h2 class="section-title">Possibilities</h2>
-      <div class="unlock-points reveal">
+    <section class="section container" id="explore">
+      <h2 class="section-title">できること</h2>
+      <ul class="topics">
         {
           topics.map((topic) => (
-            <button
-              class="point-chip"
-              type="button"
-              data-title={topic.title}
-              data-description={topic.description}
-              data-image={url(topic.image)}
-            >
-              {topic.title}
-            </button>
+            <li>
+              <img {...sized(topic.image, '(max-width: 640px) 100vw, 63vw')} alt="" width="1650" height="1050" loading="lazy" />
+              <div>
+                <h3>{topic.title}</h3>
+                <p>{topic.description}</p>
+              </div>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </section>
 
-    <section class="section container tracked-section" id="gallery">
-      <h2 class="section-title">Gallery</h2>
+    <section class="section container" id="gallery">
+      <h2 class="section-title">ギャラリー</h2>
       <Gallery images={gallery} alt="マインクラフト上のドルトン東京学園" />
     </section>
 
-    <section class="section container tracked-section" id="access">
-      <h2 class="section-title">Download the World</h2>
+    <section class="section container" id="access">
+      <h2 class="section-title">ワールドをダウンロード</h2>
 
       <div class="download-grid">
         {
           downloads.map((download) => (
-            <article class="download-card reveal">
+            <article class="download-card">
               <h3>{download.edition}</h3>
               <p>{download.note}</p>
-              <a class="download-button" href={url(download.file)} download>
-                Download<span class="download-size">{download.size}</span>
+              <a class="cta" href={url(download.file)} download>
+                ダウンロード<span class="download-size">{download.size}</span>
               </a>
             </article>
           ))
@@ -140,23 +131,5 @@ const downloads = [
     </section>
   </main>
 
-  <div class="topic-modal" id="topic-modal" aria-hidden="true">
-    <div class="topic-modal-backdrop" data-modal-close="true"></div>
-    <article
-      class="topic-modal-frame"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="topic-modal-title"
-      aria-describedby="topic-modal-description"
-    >
-      <button class="topic-modal-close" type="button" aria-label="閉じる" data-modal-close="true">×</button>
-      <div class="topic-modal-body">
-        <div class="topic-modal-text">
-          <h3 id="topic-modal-title"></h3>
-          <p id="topic-modal-description"></p>
-        </div>
-        <div class="topic-modal-image" id="topic-modal-image" aria-hidden="true"></div>
-      </div>
-    </article>
-  </div>
+  <NextWork id="dalton-tokyo" />
 </Base>

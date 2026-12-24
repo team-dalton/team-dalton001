@@ -1,15 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
+import NextWork from '../../components/NextWork.astro';
+import WorkHero from '../../components/WorkHero.astro';
 import ZoomImage from '../../components/ZoomImage.astro';
 import { url } from '../../lib/url';
 
 const media = '/media/challenge-open-governance';
-
-const survey = [
-  { label: '参加したい', value: 66.3, count: '114人／172人' },
-  { label: '参加したことがある', value: 20.1, count: '28人／139人' },
-];
 
 const steps = [
   { title: '集まる', text: '児童館や公園など、親子が日頃から立ち寄る場所に集合' },
@@ -44,29 +40,21 @@ const downloads = [
 <Base
   title="まちの写真マガジンを作る会 | Challenge!! オープンガバナンス"
   description="チャレンジ!!オープンガバナンス(COG)2026で、Team Daltonが世田谷区に提案した「まちの写真マガジンを作る会」。"
-  image="/media/challenge-open-governance/poster.jpg"
+  image="/media/challenge-open-governance/cover.webp"
 >
-  <Backdrop slot="backdrop" image="/media/challenge-open-governance/background.webp" />
+  <WorkHero id="challenge-open-governance" subtitle="世田谷区への提案" />
 
-  <header class="hero is-short" id="top">
-    <div class="hero-content container">
-      <p class="eyebrow">2026 ・ Civic</p>
-      <h1 class="main-title is-sans is-work-name">まちの写真マガジンを作る会</h1>
-      <p class="secondary-title">Challenge!! オープンガバナンス 世田谷区への提案</p>
-    </div>
-  </header>
-
-  <main data-darken-end>
+  <main>
     <section class="section is-tight container">
-      <p class="intro reveal">
+      <p class="intro">
         Team Daltonは、チャレンジ!!オープンガバナンス(COG)2026に参加しています。世田谷区が示した課題「交流から参画へ、多文化共生の挑戦」に対して、アイデアを提案しました。
       </p>
     </section>
 
-    <section class="section is-tight container tracked-section split" id="background">
+    <section class="section is-tight container split" id="background">
       <div>
         <h2 class="section-title">背景</h2>
-        <div class="prose reveal">
+        <div class="prose">
           <p>
             世田谷区には約3万人の外国人住民が暮らしています。区はこれまで、日本語教室や交流イベントなどで多文化共生を進めてきました。次の段階として求められているのは、外国人住民が地域活動に継続して関わることです。
           </p>
@@ -75,50 +63,47 @@ const downloads = [
           </p>
         </div>
       </div>
-      <figure class="survey reveal">
-        <p class="survey-title">地域イベントへの参加</p>
-        {
-          survey.map((item, i) => (
-            <div class:list={['bar', { 'is-low': i === 1 }]} style={`--value: ${item.value}%`}>
-              <span class="bar-label">{item.label}</span>
-              <span class="bar-value">
-                {item.value}
-                <small>%</small>
-              </span>
-              <span class="bar-track" aria-hidden="true" />
-              <span class="bar-count">{item.count}</span>
-            </div>
-          ))
-        }
-        <figcaption>出典：世田谷区「世田谷区における外国人区民の意識・実態調査」(令和4年度)</figcaption>
+      <figure class="survey">
+        <img
+          src={url(`${media}/survey.webp`)}
+          alt="地域イベントに参加したい 66.3%、参加したことがある 20.1%"
+          width="1920"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          参加したい 114人／172人、参加したことがある 28人／139人<br />
+          出典：世田谷区「世田谷区における外国人区民の意識・実態調査」(令和4年度)
+        </figcaption>
       </figure>
     </section>
 
-    <section class="section container tracked-section" id="vision">
+    <section class="section container" id="vision">
       <h2 class="section-title">私たちが目指す共生社会</h2>
-      <p class="vision reveal">
+      <p class="vision">
         国籍に関係なく、誰もが「住民」として、<strong>遠慮せずに意見を言い合えるまち</strong>
       </p>
-      <p class="vision-note reveal">
+      <p class="vision-note">
         そのためには、地域活動を「外国人と日本人の交流会」としてではなく、全員が同じ目線で、自然に参加できる場として設計することが大切だと考えています。
       </p>
     </section>
 
-    <section class="section container tracked-section" id="idea">
+    <section class="section container" id="idea">
       <h2 class="section-title">アイデア</h2>
-      <div class="split">
-        <div class="prose reveal">
+      <div class="split is-top">
+        <div class="prose">
           <p>
             国籍を問わない親子が一緒にまちを歩きます。「いいな」「あったらいいな」と思った場所を写真に撮り、その写真を囲んで語り合います。
           </p>
           <p>同じメンバーで何度か繰り返し、写真と対話の記録を「まちの写真マガジン」として発行します。</p>
         </div>
-        <figure class="magazine reveal">
+        <figure class="magazine">
           <img
             src={url(`${media}/magazine.webp`)}
             alt="開いた写真マガジンの完成イメージ。公園のブランコやベンチ、商店街の写真に、子ども・父・母のひとことが添えられている。"
-            width="1228"
-            height="1133"
+            width="1154"
+            height="1061"
             loading="lazy"
           />
           <figcaption>完成イメージ(AI生成)</figcaption>
@@ -127,8 +112,8 @@ const downloads = [
 
       <div class="split is-top">
         <div>
-          <h3 class="subtitle reveal">活動の流れ</h3>
-          <ol class="steps reveal">
+          <h3 class="subtitle">活動の流れ</h3>
+          <ol class="steps">
             {
               steps.map((step) => (
                 <li>
@@ -140,8 +125,8 @@ const downloads = [
           </ol>
         </div>
         <div>
-          <h3 class="subtitle reveal">活動サイクル図</h3>
-          <div class="diagram">
+          <h3 class="subtitle">活動サイクル図</h3>
+          <div>
             <ZoomImage
               src={`${media}/cycle.webp`}
               alt="まちの写真マガジンを作る会の活動サイクル図。0. 募集のあと、1. 集合、2. チーム分け、3. まち歩き、4. 共有をくり返し、マガジンを作成する。活動に賛同した親は、次回から運営側として携わる。"
@@ -153,9 +138,9 @@ const downloads = [
       </div>
     </section>
 
-    <section class="section is-tight container tracked-section" id="features">
+    <section class="section is-tight container" id="features">
       <h2 class="section-title">5つの特徴</h2>
-      <ul class="rows reveal">
+      <ul class="rows">
         {
           features.map((item) => (
             <li>
@@ -167,16 +152,16 @@ const downloads = [
       </ul>
     </section>
 
-    <section class="section is-tight container tracked-section" id="team">
+    <section class="section is-tight container" id="team">
       <h2 class="section-title">体制</h2>
-      <p class="lead reveal">
+      <p class="lead">
         企画・進行・マガジン編集はTeam Daltonが担います。クロッシングせたがや、児童館などの地域拠点、区内の商店街との連携を目指しています。都市研究の専門家からも助言をいただきながら、アイデアを形にしてきました。
       </p>
     </section>
 
-    <section class="section is-tight container tracked-section" id="roadmap">
+    <section class="section is-tight container" id="roadmap">
       <h2 class="section-title">ロードマップ</h2>
-      <ol class="roadmap reveal">
+      <ol class="roadmap">
         {
           roadmap.map((item) => (
             <li>
@@ -189,9 +174,9 @@ const downloads = [
       </ol>
     </section>
 
-    <section class="section container tracked-section" id="downloads">
+    <section class="section container" id="downloads">
       <h2 class="section-title">資料</h2>
-      <div class="documents reveal">
+      <div class="documents">
         {
           downloads.map((item) => (
             <a class="document" href={url(item.file)} download>
@@ -206,43 +191,14 @@ const downloads = [
       </div>
     </section>
 
-    <section class="section is-tight container">
-      <a class="text-link" href={url('/works/')}>← All Works</a>
-    </section>
   </main>
+  <NextWork id="challenge-open-governance" />
 </Base>
 
 <style>
-  /* Show this background's colours with less dimming than on other pages. */
-  :global(.video-stage .backdrop-image) {
-    filter: brightness(0.7);
-  }
-
-  :global(.video-stage .video-vignette) {
-    background: linear-gradient(130deg, rgba(9, 11, 15, 0.6) 15%, rgba(9, 11, 15, 0.15) 60%);
-  }
-
-  /* The serif font's numerals sit unevenly among Japanese characters. */
-  .section-title {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    text-wrap: balance;
-  }
-
   p,
   li {
     text-wrap: pretty;
-  }
-
-  h2,
-  h3,
-  h4,
-  .main-title,
-  .secondary-title,
-  .rows p,
-  .steps p,
-  .roadmap p {
-    word-break: auto-phrase;
   }
 
   figure {
@@ -251,7 +207,7 @@ const downloads = [
 
   figcaption {
     margin-top: 0.9rem;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text-soft);
   }
@@ -267,11 +223,7 @@ const downloads = [
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .split.is-top {
+    gap: clamp(1.5rem, 5vw, 4rem);
     align-items: start;
   }
 
@@ -280,79 +232,9 @@ const downloads = [
     font-size: 1.35rem;
   }
 
-  /* Survey: the gap between wanting to join and having joined */
-
-  .survey-title {
-    margin-bottom: 1.6rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .bar {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: baseline;
-  }
-
-  .bar + .bar {
-    margin-top: 1.8rem;
-  }
-
-  .bar-label {
-    font-weight: 700;
-  }
-
-  .bar-value {
-    font-size: clamp(2.6rem, 5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--brand);
-  }
-
-  .bar-value small {
-    margin-left: -0.15em;
-    font-size: 0.5em;
-  }
-
-  .bar-track {
-    grid-column: 1 / -1;
-    height: 0.7rem;
-    margin-top: 0.6rem;
-    overflow: hidden;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .bar-track::before {
-    content: "";
-    display: block;
-    width: var(--value);
-    height: 100%;
-    border-radius: inherit;
-    background: var(--brand);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
-  }
-
-  .survey.is-visible .bar-track::before,
-  :global(html:not(.js)) .bar-track::before {
-    transform: none;
-  }
-
-  .bar.is-low .bar-value {
-    color: var(--text);
-  }
-
-  .bar.is-low .bar-track::before {
-    background: #c9ccd1;
-  }
-
-  .bar-count {
-    grid-column: 1 / -1;
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--text-soft);
+  .survey img {
+    width: 100%;
+    height: auto;
   }
 
   /* Vision */
@@ -362,9 +244,7 @@ const downloads = [
     margin-top: 1rem;
     font-size: clamp(1.05rem, 2vw, 1.4rem);
     font-weight: 700;
-    text-align: center;
     color: var(--text);
-    word-break: auto-phrase;
   }
 
   .vision strong {
@@ -378,7 +258,7 @@ const downloads = [
 
   .vision-note {
     max-width: 42rem;
-    margin: 2.4rem auto 0;
+    margin: 2.4rem 0 0;
   }
 
   /* Idea */
@@ -387,16 +267,6 @@ const downloads = [
     display: block;
     width: 100%;
     height: auto;
-    /* Covers the rounded corners already in the picture. */
-    border-radius: 7% / 7.6%;
-  }
-
-  .magazine figcaption {
-    text-align: center;
-  }
-
-  .diagram {
-    max-width: 26rem;
   }
 
   .steps {
@@ -426,9 +296,8 @@ const downloads = [
     width: 2.4rem;
     height: 2.4rem;
     box-sizing: border-box;
-    border: 2px solid var(--brand);
-    border-radius: 50%;
-    background: #2a1510;
+    background: var(--brand);
+    color: #000;
     font-weight: 800;
     line-height: 1;
   }
@@ -440,7 +309,7 @@ const downloads = [
     bottom: 0;
     left: 1.15rem;
     width: 2px;
-    background: rgba(246, 131, 93, 0.45);
+    background: var(--brand);
   }
 
   .steps h4 {
@@ -460,8 +329,8 @@ const downloads = [
 
   .rows li {
     display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
     align-items: baseline;
     padding: 1.4rem 0;
     border-bottom: 1px solid var(--border-soft);
@@ -496,9 +365,7 @@ const downloads = [
     width: 0.9rem;
     height: 0.9rem;
     box-sizing: border-box;
-    border: 2px solid var(--brand);
-    border-radius: 50%;
-    background: var(--bg);
+    background: var(--brand);
   }
 
   .roadmap li:not(:last-child)::after {
@@ -508,7 +375,7 @@ const downloads = [
     left: 0.9rem;
     right: 0;
     height: 2px;
-    background: rgba(246, 131, 93, 0.45);
+    background: var(--brand);
   }
 
   .when {
@@ -535,12 +402,11 @@ const downloads = [
 
   .document {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
-    gap: 1.6rem;
+    grid-template-columns: clamp(5.5rem, 10vw, 8rem) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.6rem);
     align-items: center;
     padding: 1.2rem;
     border: 1px solid var(--border-soft);
-    border-radius: 18px;
     color: var(--text);
     text-decoration: none;
     transition: border-color 0.24s ease, background 0.24s ease;
@@ -549,7 +415,7 @@ const downloads = [
   .document:hover,
   .document:focus-visible {
     border-color: var(--brand);
-    background: rgba(246, 131, 93, 0.08);
+    background: #1a1a1a;
   }
 
   .document img {
@@ -558,13 +424,11 @@ const downloads = [
     aspect-ratio: 1 / 1.35;
     object-fit: cover;
     object-position: top;
-    border-radius: 6px;
   }
 
   .document strong {
     display: block;
     font-size: 1.15rem;
-    word-break: auto-phrase;
   }
 
   .document small {
@@ -574,7 +438,7 @@ const downloads = [
     color: var(--text-soft);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 640px) {
     .split,
     .documents {
       grid-template-columns: minmax(0, 1fr);
@@ -596,7 +460,9 @@ const downloads = [
       grid-template-columns: minmax(0, 1fr);
       gap: 0.3rem;
     }
+  }
 
+  @media (max-width: 900px) {
     /* The roadmap runs downwards instead of across. */
     .roadmap {
       grid-template-columns: minmax(0, 1fr);
@@ -624,16 +490,5 @@ const downloads = [
     }
   }
 
-  @media (max-width: 480px) {
-    .document {
-      grid-template-columns: 5.5rem minmax(0, 1fr);
-      gap: 1.1rem;
-    }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .bar-track::before {
-      transition: none;
-    }
-  }
 </style>

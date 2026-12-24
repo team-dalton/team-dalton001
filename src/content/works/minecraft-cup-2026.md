@@ -1,6 +1,5 @@
 ---
 title: Tokyo 2040
-sansTitle: true
 year: 2026
 category: Civic
 event: Minecraft Cup 2026
@@ -8,9 +7,10 @@ theme: β世代の未来のまち
 awards:
   - 東京都クリエイティブ賞
 photoCaption: 地区大会 TIBにて
+cover: /media/minecraft-cup-2026/gallery/04.webp
 draft: false
 # 動画・カバー・記念写真は public/media/minecraft-cup-2026/ の
-# main.mp4・poster.jpg・photo.webp が自動で使われます。
+# main.mp4・poster.jpg(動画の表紙)・photo.webp が自動で使われます。
 ---
 
 2026年の作品では、人口減少が進む2040年の東京を舞台に、住民と行政の合意形成を軸とした新たなまちづくりを構想しました。人口の奪い合いではなく、自治体同士がそれぞれの強みを活かしながら連携し、「何を残し、何を変え、何を手放すか」を住民と共に決めていく仕組みを提案しています。

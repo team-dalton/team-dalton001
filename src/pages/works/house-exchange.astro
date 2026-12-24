@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Backdrop from '../../components/Backdrop.astro';
 import HouseMap from '../../components/HouseMap.astro';
+import NextWork from '../../components/NextWork.astro';
+import WorkHero from '../../components/WorkHero.astro';
 import ZoomImage from '../../components/ZoomImage.astro';
 import { url } from '../../lib/url';
 
@@ -44,29 +45,21 @@ const steps = [
 <Base
   title="ハウス間留学"
   description="Team Daltonは、ハウスの枠を越えて運営の知見を共有する取り組み「ハウス間留学」を進めています。"
-  image="/media/house-exchange/poster.jpg"
+  image="/media/house-exchange/cover.webp"
 >
-  <Backdrop slot="backdrop" image="/media/house-exchange/background.webp" />
+  <WorkHero id="house-exchange" subtitle="ビッグハウスの枠を越えた学びの仕組みへ" />
 
-  <header class="hero is-short" id="top">
-    <div class="hero-content container">
-      <p class="eyebrow">2026 ・ Campus</p>
-      <h1 class="main-title is-sans is-work-name">ハウス間留学</h1>
-      <p class="secondary-title">ビッグハウスの枠を越えた学びの仕組みへ</p>
-    </div>
-  </header>
-
-  <main data-darken-end>
+  <main>
     <section class="section is-tight container">
-      <p class="intro reveal">
+      <p class="intro">
         Team Daltonは、ハウスの枠を越えて運営の知見を共有する取り組み「ハウス間留学」を進めています。2026年9月にD・T・Oハウスで第1回を実施しました。現在は全6ハウスでの第2回に向けて準備を進めています。
       </p>
     </section>
 
-    <section class="section is-tight container tracked-section about" id="about">
+    <section class="section is-tight container about" id="about">
       <div>
         <h2 class="section-title">ハウス間留学とは</h2>
-        <div class="prose reveal">
+        <div class="prose">
           <p>
             ドルトンの各ハウスには、それぞれが積み上げてきた運営の工夫があります。ハウス間留学は、その知見をビッグハウスの間で行き来させる取り組みです。
           </p>
@@ -78,9 +71,9 @@ const steps = [
       <HouseMap />
     </section>
 
-    <section class="section container tracked-section" id="first">
+    <section class="section container" id="first">
       <h2 class="section-title">第1回 実施報告</h2>
-      <dl class="facts reveal">
+      <dl class="facts">
         {
           facts.map((fact) => (
             <div>
@@ -90,22 +83,22 @@ const steps = [
           ))
         }
       </dl>
-      <p class="lead reveal">3つのビッグハウスのハウスリーダーが、同じ期間にお互いのハウスを訪問</p>
+      <p class="lead">3つのビッグハウスのハウスリーダーが、同じ期間にお互いのハウスを訪問</p>
       <ol class="process">
-        {process.map((item) => <li class="reveal">{item}</li>)}
+        {process.map((item) => <li>{item}</li>)}
       </ol>
-      <p class="outcome reveal">
+      <p class="outcome">
         これまでなかった<strong>「ハウス間の横の学びの回路」</strong>が初めて形に
       </p>
     </section>
 
-    <section class="section is-tight container tracked-section" id="principles">
+    <section class="section is-tight container" id="principles">
       <h2 class="section-title">第1回から得られた3つの指針</h2>
-      <p class="lead reveal">第1回の振り返りから導いた、今後の企画の土台となる指針</p>
+      <p class="lead">第1回の振り返りから導いた、今後の企画の土台となる指針</p>
       <ol class="principles">
         {
           principles.map((item, i) => (
-            <li class="reveal">
+            <li>
               <span class="number" aria-hidden="true">{i + 1}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
@@ -115,14 +108,14 @@ const steps = [
       </ol>
     </section>
 
-    <section class="section container tracked-section" id="second">
-      <h2 class="section-title">第2回に向けて ― 全6ハウスへの拡大</h2>
-      <p class="lead reveal">
+    <section class="section container" id="second">
+      <h2 class="section-title">第2回に向けて：全6ハウスへの拡大</h2>
+      <p class="lead">
         A・L・Nハウスを含む全6ハウスへの拡大を検討中。留学前の準備をより丁寧に設計した、次のモデルを予定。
       </p>
 
-      <h3 class="subtitle reveal">留学前の準備</h3>
-      <ol class="preparation reveal">
+      <h3 class="subtitle">留学前の準備</h3>
+      <ol class="preparation">
         {
           preparation.map((item) => (
             <li>
@@ -136,8 +129,8 @@ const steps = [
 
       <div class="model">
         <div>
-          <h3 class="subtitle reveal">新しい6ステップモデル</h3>
-          <ol class="steps reveal">
+          <h3 class="subtitle">新しい6ステップモデル</h3>
+          <ol class="steps">
             {
               steps.map((step) => (
                 <li>
@@ -147,10 +140,10 @@ const steps = [
               ))
             }
           </ol>
-          <p class="cycle reveal">数ヶ月に一回、この流れをくり返す</p>
+          <p class="cycle">数ヶ月に一回、この流れをくり返す</p>
         </div>
         <div>
-          <h3 class="subtitle reveal">第2回ハウス間留学 モデル図</h3>
+          <h3 class="subtitle">第2回ハウス間留学 モデル図</h3>
           <ZoomImage
             src="/media/house-exchange/model.webp"
             alt="第2回ハウス間留学のモデル図。準備として、運営係の選定、各スモハの参加表明、ハウスマスターとの協議を行う。その後、1. 自スモハの特徴を話し合う、2. 1ページ資料にまとめる、3. 他スモハの資料を読み比べる、4. 留学する、5. 留学からの学びを共有する、6. スモハとして解決に取り組む、の6段階を数ヶ月に一回くり返す。右上は、運営本部の6人が各ハウスの運営係とつながる体制図。"
@@ -161,37 +154,14 @@ const steps = [
       </div>
     </section>
 
-    <section class="section is-tight container">
-      <a class="text-link" href={url('/works/')}>← All Works</a>
-    </section>
   </main>
+  <NextWork id="house-exchange" />
 </Base>
 
 <style>
-  /* This background is dark already, so show its colours with less dimming than on other pages. */
-  :global(.video-stage .backdrop-image) {
-    filter: brightness(0.85);
-  }
-
-  :global(.video-stage .video-vignette) {
-    background: linear-gradient(130deg, rgba(9, 11, 15, 0.5) 15%, rgba(9, 11, 15, 0.1) 60%);
-  }
-
-  /* The serif font's numerals sit unevenly among Japanese characters (第1回). */
-  .section-title {
-    font-family: var(--font-sans);
-    font-weight: 800;
-  }
-
   p,
   li {
     text-wrap: pretty;
-  }
-
-  h2,
-  h3,
-  h4 {
-    word-break: auto-phrase;
   }
 
   .intro {
@@ -205,7 +175,7 @@ const steps = [
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 4rem;
+    gap: clamp(1.5rem, 5vw, 4rem);
     align-items: center;
   }
 
@@ -231,7 +201,7 @@ const steps = [
   }
 
   dt {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 700;
     color: var(--brand);
   }
@@ -241,7 +211,6 @@ const steps = [
     font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.6;
-    word-break: auto-phrase;
   }
 
   .process {
@@ -259,13 +228,12 @@ const steps = [
     top: 0.9rem;
     bottom: 0.9rem;
     width: 2px;
-    background: linear-gradient(to bottom, var(--brand), rgba(246, 131, 93, 0.2));
+    background: var(--brand);
   }
 
   .process li {
     position: relative;
     line-height: 1.8;
-    word-break: auto-phrase;
   }
 
   .process li + li {
@@ -280,21 +248,19 @@ const steps = [
     width: 0.9rem;
     height: 0.9rem;
     box-sizing: border-box;
-    border: 2px solid var(--brand);
-    border-radius: 50%;
-    background: var(--bg);
+    background: var(--brand);
   }
 
   .outcome {
     max-width: none;
     margin-top: 4rem;
-    text-align: center;
     color: var(--text);
-    word-break: auto-phrase;
   }
 
+  /* The opening bracket has half a character of space built in. */
   .outcome strong {
     display: block;
+    text-indent: -0.5em;
     margin: 0.5rem 0;
     font-size: clamp(1.5rem, 4vw, 2.8rem);
     font-weight: 800;
@@ -307,15 +273,13 @@ const steps = [
   .principles {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.4rem;
+    gap: clamp(1.5rem, 3vw, 2.4rem);
     margin: 2.4rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .number {
-    font-family: var(--font-serif);
-    font-variant-numeric: lining-nums;
     font-size: 4rem;
     font-weight: 700;
     line-height: 1.2;
@@ -339,7 +303,7 @@ const steps = [
   .model {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 3.5rem;
+    gap: clamp(1.5rem, 5vw, 4rem);
     align-items: start;
   }
 
@@ -374,10 +338,8 @@ const steps = [
     width: 2.4rem;
     height: 2.4rem;
     box-sizing: border-box;
-    border: 2px solid var(--brand);
-    border-radius: 50%;
-    background: #2a1510;
-    color: #fff;
+    background: var(--brand);
+    color: #000;
     font-weight: 800;
     line-height: 1;
   }
@@ -389,7 +351,7 @@ const steps = [
     bottom: 0;
     left: 1.15rem;
     width: 2px;
-    background: rgba(246, 131, 93, 0.45);
+    background: var(--brand);
   }
 
   .steps h4 {
@@ -409,9 +371,6 @@ const steps = [
 
   .cycle::before {
     content: "↻" / "";
-    border-color: transparent;
-    background: var(--brand);
-    color: #1a0d08;
     font-size: 1.3rem;
   }
 
@@ -433,8 +392,8 @@ const steps = [
 
   .preparation li {
     display: grid;
-    grid-template-columns: 17rem 17rem minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1.1fr) 6rem minmax(0, 1.9fr);
+    gap: clamp(1rem, 3vw, 3rem);
     align-items: baseline;
     padding: 1.3rem 0;
     border-bottom: 1px solid var(--border-soft);
@@ -451,14 +410,8 @@ const steps = [
   }
 
   @media (max-width: 900px) {
-    .about,
-    .facts,
-    .principles {
+    .facts {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .about {
-      gap: 2.5rem;
     }
 
     .facts div,
@@ -470,18 +423,25 @@ const steps = [
       border-left: 0;
       border-top: 1px solid var(--border-soft);
     }
+  }
+
+  @media (max-width: 640px) {
+    .about,
+    .principles,
+    .model,
+    .preparation li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about {
+      gap: 2.5rem;
+    }
 
     .model {
-      grid-template-columns: minmax(0, 1fr);
       gap: 0;
     }
 
-    .model > :last-child {
-      max-width: 32rem;
-    }
-
     .preparation li {
-      grid-template-columns: minmax(0, 1fr);
       gap: 0.4rem;
     }
   }

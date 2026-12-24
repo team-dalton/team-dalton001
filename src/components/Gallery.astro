@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/url';
+import { sized, url } from '../lib/url';
 
 interface Props {
   images: string[];
@@ -9,12 +9,12 @@ interface Props {
 const { images, alt } = Astro.props;
 ---
 
-<div class="gallery reveal">
+<div class="gallery">
   {
     images.map((image, index) => (
-      <button class="gallery-item" type="button" data-full={url(image)}>
-        <img src={url(image)} alt={`${alt} ${index + 1}`} loading="lazy" />
-      </button>
+      <a class="gallery-item" href={url(image)}>
+        <img {...sized(image, index === 0 ? '(max-width: 640px) 100vw, 66vw' : '(max-width: 640px) 50vw, 33vw')} alt={`${alt} ${index + 1}`} loading="lazy" />
+      </a>
     ))
   }
 </div>

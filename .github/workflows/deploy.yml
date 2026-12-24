@@ -33,6 +33,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Stops here if Google Fonts could not be reached, instead of publishing the site without its fonts.
+      - run: ls dist/_astro/fonts/*.woff2
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

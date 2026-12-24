@@ -1,28 +1,25 @@
 ---
-import { url } from '../lib/url';
+import { sized, url } from '../lib/url';
 
 interface Props {
-  // Short clips that crossfade in a loop (paths under public/)
+  // Short clips that play in a loop (paths under public/)
   videos?: string[];
-  // Still image used instead of video, and as the poster while video loads
-  image?: string;
+  // Still image, also shown until the first clip plays
+  image: string;
 }
 
 const { videos = [], image } = Astro.props;
 const playlist = videos.map((video) => url(video));
 ---
 
-<div class="video-stage" aria-hidden="true" data-playlist={playlist.length ? JSON.stringify(playlist) : undefined}>
-  {image && <img class="backdrop-image" src={url(image)} alt="" />}
+<div class="video-stage" data-playlist={playlist.length ? JSON.stringify(playlist) : undefined}>
+  <img {...sized(image)} alt="" fetchpriority="high" />
   {
     playlist.length > 0 && (
       <>
-        <video class="hero-video is-active" muted playsinline preload="auto" />
-        <video class="hero-video" muted playsinline preload="auto" />
+        <video class="hero-video is-active" muted playsinline preload="auto" aria-hidden="true" />
+        <video class="hero-video" muted playsinline preload="auto" aria-hidden="true" />
       </>
     )
   }
-  <div class="video-fallback"></div>
-  <div class="video-vignette"></div>
-  <div class="video-darken"></div>
 </div>

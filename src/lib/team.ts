@@ -1,10 +1,11 @@
-export const projectNames: Record<number, string> = {
-  1: 'Dalton Tokyo in Minecraft',
-  2: 'ハウス間留学',
-  3: 'まちの写真マガジンを作る会',
-  4: 'Tokyo 2040',
-  5: '分散型都市',
-  6: 'Project MBC',
+// Work file names in src/content/works/, by the numbers used in `projects` below.
+export const projectIds: Record<number, string> = {
+  1: 'dalton-tokyo',
+  2: 'house-exchange',
+  3: 'challenge-open-governance',
+  4: 'minecraft-cup-2026',
+  5: 'minecraft-cup-2025',
+  6: 'minecraft-cup-2024',
 };
 
 export type Rank = 'Principal' | 'Member' | 'Advisor';

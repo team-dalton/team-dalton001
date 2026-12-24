@@ -1,0 +1,56 @@
+---
+// Top of every work's page: the picture (or clips) across the screen, then the title with the facts beside it.
+import Backdrop from './Backdrop.astro';
+import { CATEGORY_INFO } from '../lib/categories';
+import { getWorks, pictureName, sized, url } from '../lib/url';
+
+interface Props {
+  id: string;
+  subtitle?: string;
+  // Picture and clips to use instead of the work's cover
+  image?: string;
+  videos?: string[];
+}
+
+const { id, subtitle, image, videos } = Astro.props;
+const { data } = (await getWorks()).find((work) => work.id === id)!;
+const picture = image ?? data.cover;
+const facts = [
+  ['年', [String(data.year)]],
+  ['分野', [CATEGORY_INFO[data.category].ja]],
+  ['大会', data.event ? [data.event] : []],
+  ['テーマ', data.theme ? [data.theme] : []],
+  ['受賞', data.awards],
+].filter(([, values]) => values.length > 0) as [string, string[]][];
+---
+
+<header id="top">
+  {
+    data.coverWide ? (
+      <picture class="wide-cover" style={pictureName(id)}>
+        <source media="(min-width: 641px)" srcset={url(data.coverWide)} />
+        <img {...sized(picture!)} alt="" />
+      </picture>
+    ) : (
+      picture && <div class="work-picture" style={pictureName(id)}><Backdrop image={picture} videos={videos} /></div>
+    )
+  }
+  <div class="work-head container">
+    <div>
+      {data.titleLead && <p class="work-subtitle">{data.titleLead}</p>}
+      <h1 class="work-title">{data.title}</h1>
+      {subtitle && <p class="work-subtitle">{subtitle}</p>}
+      <slot />
+    </div>
+    <dl class="work-facts">
+      {
+        facts.map(([label, values]) => (
+          <div class:list={{ 'is-award': label === '受賞' }}>
+            <dt>{label}</dt>
+            {values.map((value) => <dd>{value}</dd>)}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</header>

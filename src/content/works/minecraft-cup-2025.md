@@ -1,7 +1,6 @@
 ---
 title: 分散型都市
 titleLead: 人の繋がりを最優先した
-sansTitle: true
 year: 2025
 category: National
 event: Minecraft Cup 2025
@@ -10,9 +9,10 @@ awards:
   - 東京都代表
   - 全国大会奨励賞
 photoCaption: 全国大会 東京大学にて
+cover: /media/minecraft-cup-2025/gallery/03.webp
 draft: false
 # 動画・カバー・記念写真は public/media/minecraft-cup-2025/ の
-# main.mp4・poster.jpg・photo.webp が自動で使われます。
+# main.mp4・poster.jpg(動画の表紙)・photo.webp が自動で使われます。
 ---
 
 2025年の作品では、「分散しても孤立しない街」をコンセプトに、災害に強く、誰もが住み続けたいと思えるまちを目指しました。

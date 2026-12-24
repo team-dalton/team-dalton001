@@ -16,7 +16,9 @@ npm run build    # dist/ に公開用ファイルを書き出す
 |---|---|
 | `src/pages/` | 各ページ(ホーム、About、Works 一覧、作品ページ) |
 | `src/content/works/` | 作品データ。1 作品 = 1 つの Markdown ファイル |
-| `src/layouts/Base.astro` | 全ページ共通のナビ、フッター、イントロ動画 |
+| `src/layouts/Base.astro` | 全ページ共通のナビ、お問い合わせ、フッター |
+| `src/lib/categories.ts` | 分類(Campus・Civic・National)の日本語名と写真 |
+| `src/lib/team.ts` | メンバーと、参加したプロジェクト |
 | `src/styles/global.css` | デザイン(色やフォントは冒頭の `:root` で一括管理) |
 | `public/media/` | 画像・動画 |
 | `public/downloads/` | 配布ワールド |
@@ -43,8 +45,9 @@ npm run import-videos
 title: 作品名
 event: Minecraft Cup 2026
 year: 2026
-category: National
+category: Civic
 theme: その年の大会テーマ
+cover: /media/minecraft-cup-2026/gallery/04.webp
 photoCaption: 記念写真の説明(例: 全国大会 東京大学にて)
 awards:
   - 東京都代表
@@ -57,11 +60,13 @@ draft: false
 ここから下が作品の説明文です。Markdown で自由に書けます。
 ```
 
-記念写真は `public/media/<作品>/photo.webp` に置くと、説明文の横に自動で表示されます。
+記念写真は `public/media/<作品>/photo.webp` に置くと、作品ページの最後に自動で表示されます。
 
 ギャラリーは `public/media/<作品>/gallery/` に画像(`01.webp`, `02.webp` …)を入れるだけで、ファイル名の順に自動で表示されます。1 枚目が大きく表示されます。
 
-`title`・`year`・`category` 以外は省略できます。`category` は `Campus`・`Civic`・`National` のどれかで、タイトルの上に表示され、作品一覧ページの分類にも使われます。`draft: true` の間は、一覧に「準備中」のカードだけが表示され、作品ページは作られません。
+`cover` は一覧と作品ページの先頭に大きく表示されます。文字の入っていない、作品がよくわかる画像を選んでください(省略すると動画の表紙 `poster.jpg` を使います)。
+
+`title`・`year`・`category` 以外は省略できます。`category` は `Campus`・`Civic`・`National` のどれかで、作品一覧ページの分類に使われます。`awards` がある作品は、ホームの「受賞作品」に並びます。`draft: true` の間は、一覧に「準備中」と表示され、作品ページは作られません(専用ページのある作品を除く)。
 
 ## 素材の目安
 

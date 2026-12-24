@@ -1,51 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { CATEGORIES } from '../../lib/categories';
-import { getWorks, url } from '../../lib/url';
+import WorkTile from '../../components/WorkTile.astro';
+import { CATEGORIES, CATEGORY_INFO } from '../../lib/categories';
+import { getWorks, sized } from '../../lib/url';
 
 const works = await getWorks();
-// Every category has a banner; its picture is public/media/categories/<name>.webp.
-const groups = CATEGORIES.map((category) => ({
+const bands = CATEGORIES.map((category) => ({
   category,
+  id: category.toLowerCase(),
+  ...CATEGORY_INFO[category],
   works: works.filter((work) => work.data.category === category),
 }));
 ---
 
-<Base title="All Works" description="Team Dalton がこれまでに制作したマインクラフト作品の一覧です。">
-  <header class="page-hero is-compact container" id="top">
-    <h1 class="eyebrow section-eyebrow">All Works</h1>
-  </header>
-
-  <main>
-    <div class="work-groups container">
-      {
-        groups.map((group) => (
-          <details class="work-group" id={group.category.toLowerCase()}>
-            <summary class="work-group-banner">
-              <img src={url(`/media/categories/${group.category.toLowerCase()}.webp`)} alt="" width="1344" height="756" />
-              <div class="container">
-                <div>
-                  <h2 class="work-group-title">{group.category}</h2>
-                  {group.works.length === 0 && <p class="work-group-note">準備中</p>}
-                </div>
-                <span class="work-group-icon" aria-hidden="true" />
-              </div>
-            </summary>
-            <ul class="work-names">
-              {group.works.map(({ id, data }) => (
-                <li>
-                  {data.draft ? (
-                    <span class="work-name">{data.title}<small>準備中</small></span>
-                  ) : (
-                    <a class="work-name" href={url(`/works/${id}/`)}>{data.title}<small>{data.event ?? data.year}</small></a>
-                  )}
-                </li>
-              ))}
-              {group.works.length === 0 && <li><span class="work-name is-empty">プロジェクトは準備中です。</span></li>}
-            </ul>
-          </details>
-        ))
-      }
-    </div>
+<Base title="All Works" description="Team Dalton がこれまでに取り組んできた作品とプロジェクトの一覧です。">
+  <main id="top">
+    <h1 class="visually-hidden">All Works</h1>
+    <!-- Each band is a category's name across a picture. Pressing it unfolds the pictures of its projects;
+         their titles are links that stay visible either way (see "Work bands" in site.js). -->
+    {
+      bands.map((band, i) => (
+        <section class:list={['band', { 'is-open': i === 0 }]} id={band.id}>
+          <h2>
+            <button class="band-name" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${band.id}-works`}>
+              <img {...sized(band.picture)} alt="" />
+              <span class="band-text container">
+                <span class="band-word">{band.category}</span>
+                <span class="band-ja">{band.ja}</span>
+                <span class="band-icon" aria-hidden="true" />
+              </span>
+            </button>
+          </h2>
+          <div class="band-works" id={`${band.id}-works`}>
+            {band.works.map((work) => <WorkTile work={work} />)}
+            {band.works.length === 0 && <p class="container">準備中</p>}
+          </div>
+        </section>
+      ))
+    }
   </main>
 </Base>

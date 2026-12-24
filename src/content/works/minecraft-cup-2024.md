@@ -1,6 +1,5 @@
 ---
 title: Project MBC
-sansTitle: true
 year: 2024
 category: National
 event: Minecraft Cup 2024
@@ -9,9 +8,10 @@ awards:
   - 東京都代表
   - 全国大会学校賞
 photoCaption: 全国大会 大阪ATCグリーンプラザにて
+cover: /media/minecraft-cup-2024/gallery/01.webp
 draft: false
 # 動画・カバー・記念写真は public/media/minecraft-cup-2024/ の
-# main.mp4・poster.jpg・photo.webp が自動で使われます。
+# main.mp4・poster.jpg(動画の表紙)・photo.webp が自動で使われます。
 ---
 
 2024年の作品では、心（Mind）、体（Body）、繋がり（Connection）の3つを軸に、誰もがWell-beingに生きられるまちを目指しました。

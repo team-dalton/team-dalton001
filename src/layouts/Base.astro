@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { url, CONTACT_URL } from '../lib/url';
 
@@ -6,8 +7,6 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  // Hide the logo in the navigation (the home page shows the logo animation instead)
-  hideBrand?: boolean;
   // Minecraft projects: show Mojang's required "not an official product" line in the footer
   minecraft?: boolean;
 }
@@ -16,7 +15,6 @@ const {
   title,
   description = 'Team Dalton は、将来も輝ける学校・地域・日本を目指すデザインチームです。',
   image = '/media/team-dalton-cover.webp',
-  hideBrand = false,
   minecraft = false,
 } = Astro.props;
 
@@ -24,10 +22,10 @@ const pageTitle = title ? `${title} | Team Dalton` : 'Team Dalton';
 const ogImage = Astro.site ? new URL(url(image), Astro.site).href : url(image);
 const path = Astro.url.pathname;
 
-// "© 2026" in the first year, then a range such as "© 2026–2028" (updates whenever the site is rebuilt).
+// "© 2026" in the first year, then a range such as "© 2026-2028" (updates whenever the site is rebuilt).
 const FIRST_YEAR = 2026;
 const currentYear = new Date().getFullYear();
-const copyrightYears = currentYear > FIRST_YEAR ? `${FIRST_YEAR}–${currentYear}` : `${FIRST_YEAR}`;
+const copyrightYears = currentYear > FIRST_YEAR ? `${FIRST_YEAR}-${currentYear}` : `${FIRST_YEAR}`;
 ---
 
 <!doctype html>
@@ -44,60 +42,53 @@ const copyrightYears = currentYear > FIRST_YEAR ? `${FIRST_YEAR}–${currentYear
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-archivo" preload />
+    <Font cssVariable="--font-noto-1" preload />
+    <Font cssVariable="--font-noto-2" preload />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
   </head>
   <body>
-    <slot name="backdrop" />
-
+    <a class="skip-link" href="#top">本文へ</a>
     <div class="site-header">
       <nav class="top-nav container" aria-label="メインメニュー">
-        {
-          !hideBrand && (
-            <a class="brand" href={url('/')} aria-label="Team Dalton ホーム">
-              <img src={url('/media/logo.webp')} alt="Team Dalton" width="1200" height="239" />
-            </a>
-          )
-        }
-        <div class="top-nav-right">
-          <a class="top-nav-link" href={url('/about/')} aria-current={path.includes('/about/') ? 'page' : undefined}>
-            About
-          </a>
-          <a class="top-nav-link" href={url('/works/')} aria-current={path.includes('/works/') ? 'page' : undefined}>
-            All Works
-          </a>
-          <a class="top-nav-link" href={CONTACT_URL} target="_blank" rel="noopener">Contact</a>
+        <a class="brand" href={url('/')} aria-label="Team Dalton ホーム">
+          <img src={url('/sized/640/logo.webp.webp')} alt="Team Dalton" width="1200" height="239" />
+        </a>
+        <div class="top-nav-links">
+          <a href={url('/about/')} aria-current={path.includes('/about/') ? 'page' : undefined}>About</a>
+          <a href={url('/works/')} aria-current={path.includes('/works/') ? 'page' : undefined}>All Works</a>
+          <a href={CONTACT_URL} target="_blank" rel="noopener">Contact</a>
         </div>
       </nav>
     </div>
 
-    <div class="scroll-progress" aria-hidden="true">
-      <span class="scroll-progress-fill"></span>
-    </div>
-
     <slot />
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-      <img src="" alt="" />
-    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="ギャラリー">
+      <img alt="" aria-live="polite" />
+      <button type="button" data-step="-1" aria-label="前の画像">←</button>
+      <button type="button" data-step="1" aria-label="次の画像">→</button>
+      <button type="button" data-close aria-label="閉じる">×</button>
+    </dialog>
+
+    <a class="contact" href={CONTACT_URL} target="_blank" rel="noopener">
+      <span class="container">
+        <strong>お問い合わせ</strong>
+        <span>フォームを開く</span>
+      </span>
+    </a>
 
     <footer class="footer container">
       <div class="footer-main">
         <a class="footer-brand" href={url('/')} aria-label="Team Dalton ホーム">
-          <img src={url('/media/logo.webp')} alt="Team Dalton" width="1200" height="239" loading="lazy" />
+          <img src={url('/sized/640/logo.webp.webp')} alt="Team Dalton" width="1200" height="239" loading="lazy" />
         </a>
         <div class="footer-links">
           <a href={url('/about/')}>About</a>
           <a href={url('/works/')}>All Works</a>
           <a href={CONTACT_URL} target="_blank" rel="noopener">Contact</a>
-          <a href="#top">Top</a>
         </div>
       </div>
       <div class="footer-legal">
