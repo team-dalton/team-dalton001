@@ -12,12 +12,11 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
 ---
 
 <Base>
-  <!-- The logo animation, once per visit. The class is set before the first paint, and is always taken off again
-       after three seconds, so a clip that cannot play never blocks the page. -->
+  <!-- The logo animation runs on each homepage load and is always taken off again after three seconds,
+       so a clip that cannot play never blocks the page. -->
   <script is:inline>
     try {
-      if (!sessionStorage.getItem('intro') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sessionStorage.setItem('intro', '1');
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('is-intro');
       }
     } catch (e) {}
