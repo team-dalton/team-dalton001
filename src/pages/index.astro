@@ -28,9 +28,18 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
     (function () {
       var root = document.documentElement;
       if (!root.classList.contains('is-intro')) return;
+      var overlay = document.querySelector('.intro-logo');
       var video = document.querySelector('.intro-logo video');
+      var isClosing = false;
       var done = function () {
-        root.classList.remove('is-intro');
+        if (isClosing) return;
+        isClosing = true;
+        root.classList.add('is-intro-fading');
+        var finish = function () {
+          root.classList.remove('is-intro', 'is-intro-fading');
+        };
+        overlay.addEventListener('transitionend', finish, { once: true });
+        setTimeout(finish, 1000);
       };
       ['ended', 'error'].forEach(function (type) {
         video.addEventListener(type, done);
