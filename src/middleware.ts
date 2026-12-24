@@ -11,7 +11,6 @@ const phrases = (text: string) =>
     .replaceAll('東京学園中等部', '東京学園<wbr>中等部')
     .replaceAll('参画プロジェクトメンバー', '参画<wbr>プロジェクト<wbr>メンバー')
     .replaceAll('東京都クリエイティブ賞', '東京都<wbr>クリエイティブ賞')
-    .replaceAll('全国大会優秀賞受賞', '<wbr>全国大会<wbr>優秀賞<wbr>受賞')
     .replaceAll('アイデア提案書', 'アイデア<wbr>提案書')
     .replaceAll('と<wbr>して', 'として')
     .replaceAll('作る<wbr>会', '作る会');
