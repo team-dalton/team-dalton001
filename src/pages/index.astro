@@ -39,15 +39,12 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
           root.classList.remove('is-intro', 'is-intro-fading');
         };
         overlay.addEventListener('transitionend', finish, { once: true });
-        setTimeout(finish, 2200);
+        setTimeout(finish, 3400);
       };
       ['ended', 'error'].forEach(function (type) {
         video.addEventListener(type, done);
       });
-      ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (type) {
-        addEventListener(type, done, { once: true, passive: true });
-      });
-      setTimeout(done, 3000);
+      setTimeout(done, 8000);
       // Skips the near-black opening frames.
       video.currentTime = 0.3;
       video.play().catch(done);
