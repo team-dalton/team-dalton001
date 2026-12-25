@@ -263,7 +263,7 @@ p {
   overflow: hidden;
   background: #000;
   opacity: 1;
-  transition: opacity 800ms ease;
+  transition: opacity 3000ms ease-in-out;
 }
 
 .is-intro-fading .intro-logo {

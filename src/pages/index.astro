@@ -16,9 +16,7 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
        so a clip that cannot play never blocks the page. -->
   <script is:inline>
     try {
-      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('is-intro');
-      }
+      document.documentElement.classList.add('is-intro');
     } catch (e) {}
   </script>
   <div class="intro-logo" aria-hidden="true">
@@ -28,6 +26,7 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
     (function () {
       var root = document.documentElement;
       if (!root.classList.contains('is-intro')) return;
+      document.body.inert = true;
       var overlay = document.querySelector('.intro-logo');
       var video = document.querySelector('.intro-logo video');
       var isClosing = false;
@@ -37,17 +36,15 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
         root.classList.add('is-intro-fading');
         var finish = function () {
           root.classList.remove('is-intro', 'is-intro-fading');
+          document.body.inert = false;
         };
         overlay.addEventListener('transitionend', finish, { once: true });
-        setTimeout(finish, 1000);
+        setTimeout(finish, 3400);
       };
       ['ended', 'error'].forEach(function (type) {
         video.addEventListener(type, done);
       });
-      ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (type) {
-        addEventListener(type, done, { once: true, passive: true });
-      });
-      setTimeout(done, 3000);
+      setTimeout(done, 8000);
       // Skips the near-black opening frames.
       video.currentTime = 0.3;
       video.play().catch(done);
