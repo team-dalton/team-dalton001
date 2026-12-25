@@ -16,7 +16,7 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
        so a clip that cannot play never blocks the page. -->
   <script is:inline>
     try {
-      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('is-intro');
       }
     } catch (e) {}
@@ -28,6 +28,7 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
     (function () {
       var root = document.documentElement;
       if (!root.classList.contains('is-intro')) return;
+      document.body.inert = true;
       var overlay = document.querySelector('.intro-logo');
       var video = document.querySelector('.intro-logo video');
       var isClosing = false;
@@ -37,6 +38,7 @@ const categories = CATEGORIES.map((category) => ({ id: category.toLowerCase(), .
         root.classList.add('is-intro-fading');
         var finish = function () {
           root.classList.remove('is-intro', 'is-intro-fading');
+          document.body.inert = false;
         };
         overlay.addEventListener('transitionend', finish, { once: true });
         setTimeout(finish, 3400);
