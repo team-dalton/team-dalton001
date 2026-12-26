@@ -951,89 +951,190 @@ a.tile:hover strong {
   line-height: 1.8;
 }
 
-.principals {
+.team-group {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 44rem));
-  gap: clamp(1.5rem, 4vw, 4rem);
-  margin: 0 0 clamp(4rem, 8vw, 7rem);
+  grid-template-columns: minmax(10rem, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding-top: clamp(1.4rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.team-group-title {
+  color: var(--brand);
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+}
+
+.team-principals,
+.team-members,
+.team-projects {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The links line up however long the texts are. */
-.principals li,
-.principals li > div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-.principals .text-link {
-  align-self: start;
-  margin-top: auto;
-}
-
-.principals p {
-  margin-bottom: 1.8rem;
-}
-
-.principals img {
-  width: 100%;
-  height: auto;
-  margin-bottom: 1.2rem;
-  background: var(--panel);
-}
-
-.principals h3 {
-  margin-bottom: 0.4rem;
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-}
-
-.credits {
-  margin: 0;
-  border-top: 1px solid var(--border);
-}
-
-.credits:not(:last-child) {
-  margin-bottom: clamp(4rem, 8vw, 7rem);
-}
-
-.credits > div {
+.team-principals {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  gap: 0.3rem clamp(2rem, 5vw, 5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+}
+
+.team-principal-trigger {
+  display: flex;
+  width: 100%;
   align-items: baseline;
-  padding-block: 1.2rem;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border: 0;
   border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 800;
+  text-align: left;
 }
 
-.credits dt {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.credits dt a {
-  display: block;
-  width: fit-content;
-  margin-block: -0.6rem;
-  padding-block: 0.6rem;
-  text-decoration: none;
-}
-
-.credits dt a:hover {
+.team-principal-trigger:hover {
   color: var(--brand);
 }
 
-.credits dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 1.6rem;
-  margin: 0;
-  color: var(--text-soft);
+.team-principal-mark {
+  flex: none;
+  color: var(--brand);
+  transition: transform 0.25s var(--ease);
 }
 
-.credits dd span {
-  white-space: nowrap;
+.team-principal-trigger:hover .team-principal-mark {
+  transform: translate(0.15em, -0.15em);
+}
+
+.team-members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+
+.team-member {
+  min-width: 0;
+  padding-block: 1rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.team-member h4 {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 800;
+}
+
+.team-projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.35rem;
+  color: var(--text-dim);
+}
+
+.team-projects a {
+  font-size: 0.875rem;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.25em;
+}
+
+.team-projects a:hover {
+  color: var(--brand);
+  text-decoration-color: currentColor;
+}
+
+.team-profile {
+  width: min(60rem, calc(100vw - var(--edge) - var(--edge)));
+  max-width: none;
+  max-height: min(88svh, 54rem);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.team-profile::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.team-profile-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: min(62svh, 38rem);
+}
+
+.team-profile-picture {
+  min-height: 20rem;
+  background: #080808;
+}
+
+.team-profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-profile-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.team-profile-rank {
+  margin-bottom: 0.5rem;
+  color: var(--brand);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.team-profile-copy h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.team-profile-copy p {
+  margin-bottom: 0.7rem;
+}
+
+.team-profile-copy .text-link {
+  margin-top: auto;
+}
+
+.team-profile-close {
+  position: absolute;
+  z-index: 1;
+  top: 0.8rem;
+  right: 0.8rem;
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.team-profile-close:hover {
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 /* ---------- Contact and footer ---------- */
@@ -1142,9 +1243,27 @@ a.tile:hover strong {
   .work-about,
   .topics li,
   .download-grid,
-  .history > li,
-  .credits > div {
+  .history > li {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .team-principals,
+  .team-members {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-profile-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-profile-picture {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
   }
 
   .history h3 {
@@ -1225,12 +1344,6 @@ a.tile:hover strong {
 
   .brand {
     --logo-height: 2.5rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .principals {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

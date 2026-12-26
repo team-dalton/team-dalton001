@@ -62,6 +62,19 @@ const revealObserver = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
+/* ---------- Team principal profiles ---------- */
+
+document.querySelectorAll('[data-profile-open]').forEach((trigger) => {
+  const dialog = document.getElementById(trigger.dataset.profileOpen);
+  if (!(dialog instanceof HTMLDialogElement)) return;
+
+  trigger.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('[data-profile-close]')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
 /* ---------- Home: each word of the tagline has its picture ---------- */
 
 const hero = document.querySelector('[data-hero]');
