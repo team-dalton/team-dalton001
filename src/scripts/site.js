@@ -1,5 +1,53 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- Gentle wheel scroll ---------- */
+
+if (!reducedMotion) {
+  let targetScrollY = window.scrollY;
+  let scrollFrame = 0;
+  const root = document.documentElement;
+
+  const animateScroll = () => {
+    scrollFrame = 0;
+    const current = window.scrollY;
+    const distance = targetScrollY - current;
+    if (Math.abs(distance) < 0.5) {
+      window.scrollTo(0, targetScrollY);
+      return;
+    }
+    window.scrollTo(0, current + distance * 0.18);
+    scrollFrame = requestAnimationFrame(animateScroll);
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollFrame) targetScrollY = window.scrollY;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        !event.deltaY ||
+        root.classList.contains('is-intro') ||
+        (event.target instanceof Element && event.target.closest('dialog[open], [data-native-scroll]'))
+      ) return;
+
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      const maxScrollY = Math.max(root.scrollHeight - window.innerHeight, 0);
+      targetScrollY = Math.min(Math.max(targetScrollY + event.deltaY * unit * 0.88, 0), maxScrollY);
+      event.preventDefault();
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(animateScroll);
+    },
+    { passive: false }
+  );
+}
+
 /* ---------- Graphics that draw themselves in when they scroll into view ---------- */
 
 const revealObserver = new IntersectionObserver(
